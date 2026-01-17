@@ -1,87 +1,119 @@
-
 package Database;
 
-import java.sql.*;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
 
 public class Connection {
+
     public static java.sql.Connection getConnection() throws SQLException {
         return DriverManager.getConnection("jdbc:mysql://localhost:3306/agrosmart", "root", "");
     }
+
     public static void initialize() {
-        try (java.sql.Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/agrosmart", "root", "");
+        try (java.sql.Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/", "root", "");
              Statement stmt = conn.createStatement()) {
-            
+
             stmt.executeUpdate("CREATE DATABASE IF NOT EXISTS agrosmart");
             stmt.executeUpdate("USE agrosmart");
-            
+
             stmt.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS users (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    name VARCHAR(100),
-                    username VARCHAR(50) UNIQUE,
-                    password VARCHAR(100)
+                    user_id INT AUTO_INCREMENT PRIMARY KEY,
+                    username VARCHAR(50) NOT NULL UNIQUE,
+                    password VARCHAR(255) NOT NULL,
+                    role ENUM('ADMIN', 'FIELD_OFFICER', 'BUYER') NOT NULL,
+                    full_name VARCHAR(100)
                 )
             """);
-            
+
+            stmt.executeUpdate("""
+                CREATE TABLE IF NOT EXISTS seasons (
+                    season_id INT AUTO_INCREMENT PRIMARY KEY,
+                    name VARCHAR(50) NOT NULL,
+                    start_date DATE,
+                    end_date DATE,
+                    is_active BOOLEAN DEFAULT TRUE
+                )
+            """);
+
             stmt.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS crops (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    name VARCHAR(100),
-                    growth_days INT
+                    crop_id INT AUTO_INCREMENT PRIMARY KEY,
+                    crop_name VARCHAR(100) NOT NULL,
+                    standard_unit_price DECIMAL(10, 2) NOT NULL,
+                    days_to_harvest INT
                 )
             """);
-            
+
             stmt.executeUpdate("""
-                CREATE TABLE IF NOT EXISTS plots (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    name VARCHAR(100),
-                    area DECIMAL(10,2),
+                CREATE TABLE IF NOT EXISTS farmers (
+                    farmer_id INT AUTO_INCREMENT PRIMARY KEY,
+                    full_name VARCHAR(100) NOT NULL,
+                    contact_number VARCHAR(15),
+                    address VARCHAR(255),
+                    registered_date DATETIME DEFAULT CURRENT_TIMESTAMP
+                )
+            """);
+
+            stmt.executeUpdate("""
+                CREATE TABLE IF NOT EXISTS fields (
+                    field_id INT AUTO_INCREMENT PRIMARY KEY,
                     farmer_id INT,
-                    FOREIGN KEY (farmer_id) REFERENCES users(id)
+                    location_area VARCHAR(100),
+                    size_acres DECIMAL(5, 2),
+                    soil_type VARCHAR(50),
+                    FOREIGN KEY (farmer_id) REFERENCES farmers(farmer_id)
                 )
             """);
-            
+
             stmt.executeUpdate("""
-                CREATE TABLE IF NOT EXISTS plantings (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    plot_id INT,
+                CREATE TABLE IF NOT EXISTS cultivations (
+                    cultivation_id INT AUTO_INCREMENT PRIMARY KEY,
+                    field_id INT,
                     crop_id INT,
-                    plant_date DATE,
-                    harvest_date DATE,
-                    status VARCHAR(20) DEFAULT 'PLANTED',
-                    FOREIGN KEY (plot_id) REFERENCES plots(id),
-                    FOREIGN KEY (crop_id) REFERENCES crops(id)
+                    season_id INT,
+                    planted_date DATE,
+                    expected_harvest_date DATE,
+                    status ENUM('PLANTED', 'GROWING', 'READY_TO_HARVEST', 'HARVESTED') DEFAULT 'PLANTED',
+                    FOREIGN KEY (field_id) REFERENCES fields(field_id),
+                    FOREIGN KEY (crop_id) REFERENCES crops(crop_id),
+                    FOREIGN KEY (season_id) REFERENCES seasons(season_id)
                 )
             """);
-            
-            stmt.executeUpdate("""
-                CREATE TABLE IF NOT EXISTS inspections (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    planting_id INT,
-                    officer_id INT,
-                    disease VARCHAR(100),
-                    severity VARCHAR(20),
-                    inspection_date DATE,
-                    treatment VARCHAR(200),
-                    FOREIGN KEY (planting_id) REFERENCES plantings(id),
-                    FOREIGN KEY (officer_id) REFERENCES users(id)
-                )
-            """);
-            
+
             stmt.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS harvests (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    planting_id INT,
-                    harvest_date DATE,
-                    weight DECIMAL(10,2),
-                    quality VARCHAR(10),
-                    FOREIGN KEY (planting_id) REFERENCES plantings(id)
+                    harvest_id INT AUTO_INCREMENT PRIMARY KEY,
+                    cultivation_id INT,
+                    harvest_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    quantity_kg DECIMAL(10, 2) NOT NULL,
+                    quality_grade ENUM('A', 'B', 'C') NOT NULL,
+                    total_payment DECIMAL(12, 2),
+                    officer_id INT,
+                    FOREIGN KEY (cultivation_id) REFERENCES cultivations(cultivation_id),
+                    FOREIGN KEY (officer_id) REFERENCES users(user_id)
                 )
             """);
-            
-            System.out.println("Database ready.");
+
+            stmt.executeUpdate("""
+                CREATE TABLE IF NOT EXISTS crop_health_logs (
+                    log_id INT AUTO_INCREMENT PRIMARY KEY,
+                    cultivation_id INT,
+                    log_date DATE,
+                    issue_description VARCHAR(255),
+                    severity_level ENUM('LOW', 'MEDIUM', 'HIGH', 'CRITICAL'),
+                    action_taken VARCHAR(255),
+                    FOREIGN KEY (cultivation_id) REFERENCES cultivations(cultivation_id)
+                )
+            """);
+
+            System.out.println("Database 'agrosmart' initialized successfully.");
+
         } catch (SQLException e) {
-            System.out.println("DB Error: " + e.getMessage());
+            System.err.println("Database Initialization Error: " + e.getMessage());
+            e.printStackTrace();
         }
     }
+   
 }
