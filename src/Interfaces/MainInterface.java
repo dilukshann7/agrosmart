@@ -73,7 +73,7 @@ public class MainInterface extends javax.swing.JFrame {
         jPanel4 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Dashboard - AgroSmart");
+        setTitle("AgroSmart - Smart Agro Management System");
         setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(58, 90, 64));
