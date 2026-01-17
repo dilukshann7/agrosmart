@@ -7,17 +7,14 @@ public class MainInterface extends javax.swing.JFrame {
     public MainInterface() {
         initComponents();
         setupActionListeners();
-        showDashboard(); // Load dashboard by default
+        showDashboard();
     }
     
     private void setupActionListeners() {
-        // Dashboard button
         jButton2.addActionListener(evt -> showDashboard());
         
-        // Logout button
         jButton1.addActionListener(evt -> logout());
         
-        // TODO: Add action listeners for other buttons (Farmers, Crops, Harvests, Reports)
     }
     
     private void showDashboard() {

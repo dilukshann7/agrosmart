@@ -1,20 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package Interfaces;
 
 import java.sql.*;
 
-/**
- *
- * @author diluk
- */
 public class Dashboard extends javax.swing.JPanel {
 
-    /**
-     * Creates new form Dashboard
-     */
     public Dashboard() {
         initComponents();
         loadDashboardData();
@@ -22,7 +11,6 @@ public class Dashboard extends javax.swing.JPanel {
     
     private void loadDashboardData() {
         try (Connection conn = Database.Connection.getConnection()) {
-            // Get Active Farmers count
             String farmerQuery = "SELECT COUNT(*) as count FROM farmers";
             try (Statement stmt = conn.createStatement();
                  ResultSet rs = stmt.executeQuery(farmerQuery)) {
@@ -31,7 +19,6 @@ public class Dashboard extends javax.swing.JPanel {
                 }
             }
             
-            // Get Current Season name
             String seasonQuery = "SELECT name FROM seasons WHERE is_active = TRUE LIMIT 1";
             try (Statement stmt = conn.createStatement();
                  ResultSet rs = stmt.executeQuery(seasonQuery)) {
@@ -42,7 +29,6 @@ public class Dashboard extends javax.swing.JPanel {
                 }
             }
             
-            // Get Pending Harvests count (cultivations that are ready to harvest but not harvested yet)
             String harvestQuery = "SELECT COUNT(*) as count FROM cultivations WHERE status = 'READY_TO_HARVEST'";
             try (Statement stmt = conn.createStatement();
                  ResultSet rs = stmt.executeQuery(harvestQuery)) {
