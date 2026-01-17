@@ -75,7 +75,7 @@ public class Dashboard extends javax.swing.JPanel {
         jPanel6 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        RecentCultivationActivitiesTable = new javax.swing.JTable();
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -250,7 +250,7 @@ public class Dashboard extends javax.swing.JPanel {
         jLabel7.setForeground(new java.awt.Color(0, 0, 0));
         jLabel7.setText("Recent Cultivation Activities");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        RecentCultivationActivitiesTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
@@ -276,14 +276,14 @@ public class Dashboard extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(jTable1);
-        if (jTable1.getColumnModel().getColumnCount() > 0) {
-            jTable1.getColumnModel().getColumn(0).setResizable(false);
-            jTable1.getColumnModel().getColumn(1).setResizable(false);
-            jTable1.getColumnModel().getColumn(2).setResizable(false);
-            jTable1.getColumnModel().getColumn(3).setResizable(false);
-            jTable1.getColumnModel().getColumn(4).setResizable(false);
-            jTable1.getColumnModel().getColumn(5).setResizable(false);
+        jScrollPane1.setViewportView(RecentCultivationActivitiesTable);
+        if (RecentCultivationActivitiesTable.getColumnModel().getColumnCount() > 0) {
+            RecentCultivationActivitiesTable.getColumnModel().getColumn(0).setResizable(false);
+            RecentCultivationActivitiesTable.getColumnModel().getColumn(1).setResizable(false);
+            RecentCultivationActivitiesTable.getColumnModel().getColumn(2).setResizable(false);
+            RecentCultivationActivitiesTable.getColumnModel().getColumn(3).setResizable(false);
+            RecentCultivationActivitiesTable.getColumnModel().getColumn(4).setResizable(false);
+            RecentCultivationActivitiesTable.getColumnModel().getColumn(5).setResizable(false);
         }
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
@@ -367,6 +367,7 @@ public class Dashboard extends javax.swing.JPanel {
     private javax.swing.JLabel ActiveFarmers;
     private javax.swing.JLabel CurrentSeason;
     private javax.swing.JLabel PendingHarvests;
+    private javax.swing.JTable RecentCultivationActivitiesTable;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -384,6 +385,5 @@ public class Dashboard extends javax.swing.JPanel {
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator3;
-    private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
 }

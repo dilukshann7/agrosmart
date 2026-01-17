@@ -11,10 +11,16 @@ public class MainInterface extends javax.swing.JFrame {
     }
     
     private void setupActionListeners() {
+        // Dashboard button
         jButton2.addActionListener(evt -> showDashboard());
         
+        // Farmers button
+        jButton4.addActionListener(evt -> showFarmerRegistration());
+        
+        // Logout button
         jButton1.addActionListener(evt -> logout());
         
+        // TODO: Add action listeners for other buttons (Crops, Harvests, Reports)
     }
     
     private void showDashboard() {
@@ -22,6 +28,15 @@ public class MainInterface extends javax.swing.JFrame {
         Dashboard dashboard = new Dashboard();
         jPanel4.setLayout(new java.awt.BorderLayout());
         jPanel4.add(dashboard, java.awt.BorderLayout.CENTER);
+        jPanel4.revalidate();
+        jPanel4.repaint();
+    }
+    
+    private void showFarmerRegistration() {
+        jPanel4.removeAll();
+        FarmerRegistration farmerRegistration = new FarmerRegistration();
+        jPanel4.setLayout(new java.awt.BorderLayout());
+        jPanel4.add(farmerRegistration, java.awt.BorderLayout.CENTER);
         jPanel4.revalidate();
         jPanel4.repaint();
     }
@@ -216,7 +231,7 @@ public class MainInterface extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        // TODO add your handling code here:
+        showFarmerRegistration();
     }//GEN-LAST:event_jButton4ActionPerformed
 
     public static void main(String args[]) {
