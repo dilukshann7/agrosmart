@@ -11,16 +11,12 @@ public class MainInterface extends javax.swing.JFrame {
     }
     
     private void setupActionListeners() {
-        // Dashboard button
         jButton2.addActionListener(evt -> showDashboard());
         
-        // Farmers button
         jButton4.addActionListener(evt -> showFarmerRegistration());
         
-        // Logout button
         jButton1.addActionListener(evt -> logout());
         
-        // TODO: Add action listeners for other buttons (Crops, Harvests, Reports)
     }
     
     private void showDashboard() {
@@ -178,9 +174,10 @@ public class MainInterface extends javax.swing.JFrame {
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(3, 3, 3))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+            .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jSeparator1))
+                .addComponent(jSeparator1)
+                .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
