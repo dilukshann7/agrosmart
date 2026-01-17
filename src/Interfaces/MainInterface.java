@@ -15,6 +15,8 @@ public class MainInterface extends javax.swing.JFrame {
         
         jButton4.addActionListener(evt -> showFarmerRegistration());
         
+        jButton6.addActionListener(evt -> showCrops());
+        
         jButton1.addActionListener(evt -> logout());
         
     }
@@ -33,6 +35,15 @@ public class MainInterface extends javax.swing.JFrame {
         FarmerRegistration farmerRegistration = new FarmerRegistration();
         jPanel4.setLayout(new java.awt.BorderLayout());
         jPanel4.add(farmerRegistration, java.awt.BorderLayout.CENTER);
+        jPanel4.revalidate();
+        jPanel4.repaint();
+    }
+    
+    private void showCrops() {
+        jPanel4.removeAll();
+        Crops crops = new Crops();
+        jPanel4.setLayout(new java.awt.BorderLayout());
+        jPanel4.add(crops, java.awt.BorderLayout.CENTER);
         jPanel4.revalidate();
         jPanel4.repaint();
     }

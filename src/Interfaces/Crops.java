@@ -1,9 +1,132 @@
 package Interfaces;
 
+import java.sql.*;
+import javax.swing.table.DefaultTableModel;
+import java.text.SimpleDateFormat;
+
 public class Crops extends javax.swing.JPanel {
+    
+    private int selectedCropId = -1;
+    private int selectedSeasonId = -1;
 
     public Crops() {
         initComponents();
+        loadCropsTable();
+        loadSeasonsTable();
+        setupTableListeners();
+    }
+    
+    private void setupTableListeners() {
+        jTable2.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                int selectedRow = jTable2.getSelectedRow();
+                if (selectedRow >= 0) {
+                    DefaultTableModel model = (DefaultTableModel) jTable2.getModel();
+                    selectedCropId = (int) model.getValueAt(selectedRow, 3);
+                }
+            }
+        });
+        
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                int selectedRow = jTable1.getSelectedRow();
+                if (selectedRow >= 0) {
+                    DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+                    selectedSeasonId = (int) model.getValueAt(selectedRow, 3);
+                }
+            }
+        });
+    }
+    
+    private void loadCropsTable() {
+        DefaultTableModel model = (DefaultTableModel) jTable2.getModel();
+        model.setRowCount(0);
+        
+        String query = "SELECT crop_id, crop_name, standard_unit_price, days_to_harvest FROM crops ORDER BY crop_name";
+        
+        try (Connection conn = Database.Connection.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+            
+            while (rs.next()) {
+                int cropId = rs.getInt("crop_id");
+                String cropName = rs.getString("crop_name");
+                double unitPrice = rs.getDouble("standard_unit_price");
+                int daysToHarvest = rs.getInt("days_to_harvest");
+                
+                model.addRow(new Object[]{cropName, String.format("%.2f", unitPrice), daysToHarvest, cropId});
+            }
+            
+            if (jTable2.getColumnCount() > 3) {
+                jTable2.getColumnModel().getColumn(3).setMinWidth(0);
+                jTable2.getColumnModel().getColumn(3).setMaxWidth(0);
+                jTable2.getColumnModel().getColumn(3).setWidth(0);
+            }
+            
+        } catch (SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Error loading crops data: " + e.getMessage(),
+                "Database Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
+    }
+    
+    private void loadSeasonsTable() {
+        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        model.setRowCount(0);
+        
+        String query = "SELECT season_id, name, start_date, end_date FROM seasons ORDER BY start_date DESC";
+        
+        try (Connection conn = Database.Connection.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+            
+            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+            
+            while (rs.next()) {
+                int seasonId = rs.getInt("season_id");
+                String name = rs.getString("name");
+                java.sql.Date startDate = rs.getDate("start_date");
+                java.sql.Date endDate = rs.getDate("end_date");
+                
+                String startDateStr = startDate != null ? dateFormat.format(startDate) : "N/A";
+                String endDateStr = endDate != null ? dateFormat.format(endDate) : "N/A";
+                
+                model.addRow(new Object[]{name, startDateStr, endDateStr, seasonId});
+            }
+            
+            if (jTable1.getColumnCount() > 3) {
+                jTable1.getColumnModel().getColumn(3).setMinWidth(0);
+                jTable1.getColumnModel().getColumn(3).setMaxWidth(0);
+                jTable1.getColumnModel().getColumn(3).setWidth(0);
+            }
+            
+        } catch (SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Error loading seasons data: " + e.getMessage(),
+                "Database Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
+    }
+    
+    private void clearCropFields() {
+        CropName.setText("");
+        UnitPrice.setText("");
+        GrowthDays.setText("");
+        selectedCropId = -1;
+        jTable2.clearSelection();
+    }
+    
+    private void clearSeasonFields() {
+        SeasonName.setText("");
+        StartDate.setDate(null);
+        EndDate.setDate(null);
+        selectedSeasonId = -1;
+        jTable1.clearSelection();
     }
 
     /**
@@ -157,20 +280,20 @@ public class Crops extends javax.swing.JPanel {
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "Crop Name", "Unit Price", "Growth Days"
+                "Crop Name", "Unit Price", "Growth Days", "ID"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.Integer.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false
+                false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -186,6 +309,7 @@ public class Crops extends javax.swing.JPanel {
             jTable2.getColumnModel().getColumn(0).setResizable(false);
             jTable2.getColumnModel().getColumn(1).setResizable(false);
             jTable2.getColumnModel().getColumn(2).setResizable(false);
+            jTable2.getColumnModel().getColumn(3).setResizable(false);
         }
 
         DeleteCrop.setBackground(new java.awt.Color(218, 215, 205));
@@ -325,20 +449,20 @@ public class Crops extends javax.swing.JPanel {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "Season Name", "Start Date", "End Date"
+                "Season Name", "Start Date", "End Date", "ID"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class
             };
             boolean[] canEdit = new boolean [] {
-                true, true, false
+                false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -354,6 +478,7 @@ public class Crops extends javax.swing.JPanel {
             jTable1.getColumnModel().getColumn(0).setResizable(false);
             jTable1.getColumnModel().getColumn(1).setResizable(false);
             jTable1.getColumnModel().getColumn(2).setResizable(false);
+            jTable1.getColumnModel().getColumn(3).setResizable(false);
         }
 
         DeleteSeason.setBackground(new java.awt.Color(218, 215, 205));
@@ -427,19 +552,260 @@ public class Crops extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void AddSeasonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddSeasonActionPerformed
+        String seasonName = SeasonName.getText().trim();
+        java.util.Date startDateUtil = StartDate.getDate();
+        java.util.Date endDateUtil = EndDate.getDate();
         
+        if (seasonName.isEmpty() || startDateUtil == null || endDateUtil == null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "All fields are required!",
+                "Validation Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        if (endDateUtil.before(startDateUtil)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "End date must be after start date!",
+                "Validation Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        java.sql.Date startDate = new java.sql.Date(startDateUtil.getTime());
+        java.sql.Date endDate = new java.sql.Date(endDateUtil.getTime());
+        
+        try (Connection conn = Database.Connection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(
+                 "INSERT INTO seasons (name, start_date, end_date, is_active) VALUES (?, ?, ?, TRUE)")) {
+            
+            pstmt.setString(1, seasonName);
+            pstmt.setDate(2, startDate);
+            pstmt.setDate(3, endDate);
+            
+            int rowsAffected = pstmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Season added successfully!",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                clearSeasonFields();
+                loadSeasonsTable();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Failed to add season!",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            
+        } catch (SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Database error: " + e.getMessage(),
+                "Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
     }//GEN-LAST:event_AddSeasonActionPerformed
 
     private void AddCropActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddCropActionPerformed
-       
+        String cropName = CropName.getText().trim();
+        String unitPriceStr = UnitPrice.getText().trim();
+        String growthDaysStr = GrowthDays.getText().trim();
+        
+        if (cropName.isEmpty() || unitPriceStr.isEmpty() || growthDaysStr.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "All fields are required!",
+                "Validation Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        double unitPrice;
+        int growthDays;
+        
+        try {
+            unitPrice = Double.parseDouble(unitPriceStr);
+            if (unitPrice <= 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Unit price must be greater than 0!",
+                    "Validation Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Unit price must be a valid number!",
+                "Validation Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        try {
+            growthDays = Integer.parseInt(growthDaysStr);
+            if (growthDays <= 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Growth days must be greater than 0!",
+                    "Validation Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Growth days must be a valid integer!",
+                "Validation Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        try (Connection conn = Database.Connection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(
+                 "INSERT INTO crops (crop_name, standard_unit_price, days_to_harvest) VALUES (?, ?, ?)")) {
+            
+            pstmt.setString(1, cropName);
+            pstmt.setDouble(2, unitPrice);
+            pstmt.setInt(3, growthDays);
+            
+            int rowsAffected = pstmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Crop added successfully!",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                clearCropFields();
+                loadCropsTable();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Failed to add crop!",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            
+        } catch (SQLException e) {
+            if (e.getMessage().contains("Duplicate entry")) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Crop with this name already exists!",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Database error: " + e.getMessage(),
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            e.printStackTrace();
+        }
     }//GEN-LAST:event_AddCropActionPerformed
 
     private void DeleteSeasonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteSeasonActionPerformed
+        if (selectedSeasonId == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Please select a season from the table first!",
+                "No Selection",
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+            "Are you sure you want to delete this season?\nThis action cannot be undone.",
+            "Confirm Deletion",
+            javax.swing.JOptionPane.YES_NO_OPTION,
+            javax.swing.JOptionPane.WARNING_MESSAGE);
+        
+        if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+            return;
+        }
+        
+        try (Connection conn = Database.Connection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement("DELETE FROM seasons WHERE season_id = ?")) {
+            
+            pstmt.setInt(1, selectedSeasonId);
+            int rowsAffected = pstmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Season deleted successfully!",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                clearSeasonFields();
+                loadSeasonsTable();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Failed to delete season!",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            
+        } catch (SQLException e) {
+            if (e.getMessage().contains("foreign key constraint")) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Cannot delete season! It is being used in cultivations.",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Database error: " + e.getMessage(),
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            e.printStackTrace();
+        }
     }//GEN-LAST:event_DeleteSeasonActionPerformed
 
     private void DeleteCropActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteCropActionPerformed
-        // TODO add your handling code here:
+        if (selectedCropId == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Please select a crop from the table first!",
+                "No Selection",
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+            "Are you sure you want to delete this crop?\nThis action cannot be undone.",
+            "Confirm Deletion",
+            javax.swing.JOptionPane.YES_NO_OPTION,
+            javax.swing.JOptionPane.WARNING_MESSAGE);
+        
+        if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+            return;
+        }
+        
+        try (Connection conn = Database.Connection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement("DELETE FROM crops WHERE crop_id = ?")) {
+            
+            pstmt.setInt(1, selectedCropId);
+            int rowsAffected = pstmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Crop deleted successfully!",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                clearCropFields();
+                loadCropsTable();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Failed to delete crop!",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            
+        } catch (SQLException e) {
+            if (e.getMessage().contains("foreign key constraint")) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Cannot delete crop! It is being used in cultivations.",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Database error: " + e.getMessage(),
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            e.printStackTrace();
+        }
     }//GEN-LAST:event_DeleteCropActionPerformed
 
 
