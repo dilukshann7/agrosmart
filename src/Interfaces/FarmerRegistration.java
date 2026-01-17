@@ -5,10 +5,38 @@ import javax.swing.table.DefaultTableModel;
 import java.text.SimpleDateFormat;
 
 public class FarmerRegistration extends javax.swing.JPanel {
+    
+    private int selectedFarmerId = -1;
 
     public FarmerRegistration() {
         initComponents();
         loadFarmersTable();
+        setupTableListener();
+    }
+    
+    private void setupTableListener() {
+        FarmersTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                int selectedRow = FarmersTable.getSelectedRow();
+                if (selectedRow >= 0) {
+                    populateEditFields(selectedRow);
+                }
+            }
+        });
+    }
+    
+    private void populateEditFields(int row) {
+        DefaultTableModel model = (DefaultTableModel) FarmersTable.getModel();
+        
+        String fullName = (String) model.getValueAt(row, 0);
+        String contactNumber = (String) model.getValueAt(row, 1);
+        String address = (String) model.getValueAt(row, 2);
+        
+        selectedFarmerId = (int) model.getValueAt(row, 4);
+        
+        EditContact.setText(contactNumber);
+        AddressEdit.setText(address);
     }
     
     private void loadFarmersTable() {
@@ -24,13 +52,20 @@ public class FarmerRegistration extends javax.swing.JPanel {
             SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
             
             while (rs.next()) {
+                int farmerId = rs.getInt("farmer_id");
                 String fullName = rs.getString("full_name");
                 String contactNumber = rs.getString("contact_number");
                 String address = rs.getString("address");
                 Timestamp registeredDate = rs.getTimestamp("registered_date");
                 String formattedDate = registeredDate != null ? dateFormat.format(registeredDate) : "N/A";
                 
-                model.addRow(new Object[]{fullName, contactNumber, address, formattedDate});
+                model.addRow(new Object[]{fullName, contactNumber, address, formattedDate, farmerId});
+            }
+            
+            if (FarmersTable.getColumnCount() > 4) {
+                FarmersTable.getColumnModel().getColumn(4).setMinWidth(0);
+                FarmersTable.getColumnModel().getColumn(4).setMaxWidth(0);
+                FarmersTable.getColumnModel().getColumn(4).setWidth(0);
             }
             
         } catch (SQLException e) {
@@ -69,6 +104,13 @@ public class FarmerRegistration extends javax.swing.JPanel {
         jSeparator2 = new javax.swing.JSeparator();
         jScrollPane1 = new javax.swing.JScrollPane();
         FarmersTable = new javax.swing.JTable();
+        jPanel5 = new javax.swing.JPanel();
+        DeleteFarmer = new javax.swing.JButton();
+        EditFarmer = new javax.swing.JButton();
+        jLabel6 = new javax.swing.JLabel();
+        EditContact = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        AddressEdit = new javax.swing.JTextArea();
 
         jPanel1.setBackground(new java.awt.Color(218, 215, 205));
 
@@ -166,8 +208,7 @@ public class FarmerRegistration extends javax.swing.JPanel {
                         .addGap(14, 14, 14)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(ClearBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(RegisterFarmerBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(0, 0, 0))
+                            .addComponent(RegisterFarmerBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -210,7 +251,7 @@ public class FarmerRegistration extends javax.swing.JPanel {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTextArea1, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 45, Short.MAX_VALUE)
                 .addComponent(RegisterFarmerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(ClearBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -228,20 +269,20 @@ public class FarmerRegistration extends javax.swing.JPanel {
 
         FarmersTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Name", "Contact Number", "Address", "Registered Date"
+                "Name", "Contact Number", "Address", "Registered Date", "ID"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -258,21 +299,107 @@ public class FarmerRegistration extends javax.swing.JPanel {
             FarmersTable.getColumnModel().getColumn(1).setResizable(false);
             FarmersTable.getColumnModel().getColumn(2).setResizable(false);
             FarmersTable.getColumnModel().getColumn(3).setResizable(false);
+            FarmersTable.getColumnModel().getColumn(4).setResizable(false);
         }
+
+        jPanel5.setBackground(new java.awt.Color(88, 129, 87));
+
+        DeleteFarmer.setBackground(new java.awt.Color(218, 215, 205));
+        DeleteFarmer.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
+        DeleteFarmer.setForeground(new java.awt.Color(255, 0, 0));
+        DeleteFarmer.setText("Delete Farmer");
+        DeleteFarmer.setBorder(null);
+        DeleteFarmer.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        DeleteFarmer.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                DeleteFarmerActionPerformed(evt);
+            }
+        });
+
+        EditFarmer.setBackground(new java.awt.Color(163, 177, 138));
+        EditFarmer.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
+        EditFarmer.setForeground(new java.awt.Color(0, 0, 0));
+        EditFarmer.setText("Edit Farmer");
+        EditFarmer.setBorder(null);
+        EditFarmer.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        EditFarmer.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                EditFarmerActionPerformed(evt);
+            }
+        });
+
+        jLabel6.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel6.setText("Contact No.");
+
+        EditContact.setBackground(new java.awt.Color(255, 255, 255));
+        EditContact.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
+        EditContact.setForeground(new java.awt.Color(0, 0, 0));
+        EditContact.setBorder(null);
+
+        jLabel9.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel9.setText("Address");
+
+        AddressEdit.setBackground(new java.awt.Color(255, 255, 255));
+        AddressEdit.setColumns(20);
+        AddressEdit.setFont(new java.awt.Font("Geist", 1, 14)); // NOI18N
+        AddressEdit.setLineWrap(true);
+        AddressEdit.setRows(5);
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(EditContact, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(DeleteFarmer, javax.swing.GroupLayout.PREFERRED_SIZE, 317, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(AddressEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                    .addComponent(EditFarmer, javax.swing.GroupLayout.PREFERRED_SIZE, 318, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(EditContact, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(AddressEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(EditFarmer, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(DeleteFarmer, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
+        );
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+            .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jSeparator2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 644, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jSeparator2)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGap(8, 8, 8)
                         .addComponent(jLabel8)
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
@@ -283,8 +410,10 @@ public class FarmerRegistration extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 443, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 304, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(8, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -357,7 +486,7 @@ public class FarmerRegistration extends javax.swing.JPanel {
                     "Success", 
                     javax.swing.JOptionPane.INFORMATION_MESSAGE);
                 clearFields();
-                loadFarmersTable(); // Refresh the table
+                loadFarmersTable();
             } else {
                 javax.swing.JOptionPane.showMessageDialog(this, 
                     "Failed to register farmer!", 
@@ -378,27 +507,157 @@ public class FarmerRegistration extends javax.swing.JPanel {
         clearFields();
     }//GEN-LAST:event_ClearBtnActionPerformed
 
+    private void DeleteFarmerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteFarmerActionPerformed
+        if (selectedFarmerId == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Please select a farmer from the table first!",
+                "No Selection",
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+            "Are you sure you want to delete this farmer?\nThis action cannot be undone.",
+            "Confirm Deletion",
+            javax.swing.JOptionPane.YES_NO_OPTION,
+            javax.swing.JOptionPane.WARNING_MESSAGE);
+        
+        if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+            return;
+        }
+        
+        try (Connection conn = Database.Connection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement("DELETE FROM farmers WHERE farmer_id = ?")) {
+            
+            pstmt.setInt(1, selectedFarmerId);
+            int rowsAffected = pstmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Farmer deleted successfully!",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                
+                clearFields();
+                clearEditFields();
+                selectedFarmerId = -1;
+                loadFarmersTable();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Failed to delete farmer!",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            
+        } catch (SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Database error: " + e.getMessage(),
+                "Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_DeleteFarmerActionPerformed
+
+    private void EditFarmerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditFarmerActionPerformed
+        if (selectedFarmerId == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Please select a farmer from the table first!",
+                "No Selection",
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        String contactNumber = EditContact.getText().trim();
+        String address = AddressEdit.getText().trim();
+        
+        // Validation
+        if (contactNumber.isEmpty() || address.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Contact number and address are required!",
+                "Validation Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        if (!contactNumber.matches("\\d{10,15}")) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Contact number must be 10-15 digits!",
+                "Validation Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        try (Connection conn = Database.Connection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(
+                 "UPDATE farmers SET contact_number = ?, address = ? WHERE farmer_id = ?")) {
+            
+            pstmt.setString(1, contactNumber);
+            pstmt.setString(2, address);
+            pstmt.setInt(3, selectedFarmerId);
+            
+            int rowsAffected = pstmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Farmer updated successfully!",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                
+                clearEditFields();
+                selectedFarmerId = -1;
+                loadFarmersTable();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Failed to update farmer!",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            
+        } catch (SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Database error: " + e.getMessage(),
+                "Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_EditFarmerActionPerformed
+
     private void clearFields() {
         jTextField1.setText("");
         jTextField2.setText("");
         jTextArea1.setText("");
         jTextField1.requestFocus();
+        selectedFarmerId = -1;
+    }
+    
+    private void clearEditFields() {
+        EditContact.setText("");
+        AddressEdit.setText("");
+        selectedFarmerId = -1;
+        FarmersTable.clearSelection();
     }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextArea AddressEdit;
     private javax.swing.JButton ClearBtn;
+    private javax.swing.JButton DeleteFarmer;
+    private javax.swing.JTextField EditContact;
+    private javax.swing.JButton EditFarmer;
     private javax.swing.JTable FarmersTable;
     private javax.swing.JButton RegisterFarmerBtn;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
