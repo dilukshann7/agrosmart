@@ -8,11 +8,13 @@ public class Crops extends javax.swing.JPanel {
     
     private int selectedCropId = -1;
     private int selectedSeasonId = -1;
+    private int selectedFieldId = -1;
 
     public Crops() {
         initComponents();
         loadCropsTable();
         loadSeasonsTable();
+        loadFieldsTable();
         setupTableListeners();
     }
     
@@ -38,11 +40,26 @@ public class Crops extends javax.swing.JPanel {
                 }
             }
         });
+        
+        FieldTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                int selectedRow = FieldTable.getSelectedRow();
+                if (selectedRow >= 0) {
+                    DefaultTableModel model = (DefaultTableModel) FieldTable.getModel();
+                    selectedFieldId = (int) model.getValueAt(selectedRow, 3);
+                }
+            }
+        });
     }
     
     private void loadCropsTable() {
         DefaultTableModel model = (DefaultTableModel) CropTable.getModel();
         model.setRowCount(0);
+        
+        if (model.getColumnCount() == 3) {
+            model.addColumn("ID");
+        }
         
         String query = "SELECT crop_id, crop_name, standard_unit_price, days_to_harvest FROM crops ORDER BY crop_name";
         
@@ -59,11 +76,9 @@ public class Crops extends javax.swing.JPanel {
                 model.addRow(new Object[]{cropName, String.format("%.2f", unitPrice), daysToHarvest, cropId});
             }
             
-            if (CropTable.getColumnCount() > 3) {
-                CropTable.getColumnModel().getColumn(3).setMinWidth(0);
-                CropTable.getColumnModel().getColumn(3).setMaxWidth(0);
-                CropTable.getColumnModel().getColumn(3).setWidth(0);
-            }
+            CropTable.getColumnModel().getColumn(3).setMinWidth(0);
+            CropTable.getColumnModel().getColumn(3).setMaxWidth(0);
+            CropTable.getColumnModel().getColumn(3).setWidth(0);
             
         } catch (SQLException e) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -77,6 +92,10 @@ public class Crops extends javax.swing.JPanel {
     private void loadSeasonsTable() {
         DefaultTableModel model = (DefaultTableModel) SeasonTable.getModel();
         model.setRowCount(0);
+        
+        if (model.getColumnCount() == 3) {
+            model.addColumn("ID");
+        }
         
         String query = "SELECT season_id, name, start_date, end_date FROM seasons ORDER BY start_date DESC";
         
@@ -98,11 +117,9 @@ public class Crops extends javax.swing.JPanel {
                 model.addRow(new Object[]{name, startDateStr, endDateStr, seasonId});
             }
             
-            if (SeasonTable.getColumnCount() > 3) {
-                SeasonTable.getColumnModel().getColumn(3).setMinWidth(0);
-                SeasonTable.getColumnModel().getColumn(3).setMaxWidth(0);
-                SeasonTable.getColumnModel().getColumn(3).setWidth(0);
-            }
+            SeasonTable.getColumnModel().getColumn(3).setMinWidth(0);
+            SeasonTable.getColumnModel().getColumn(3).setMaxWidth(0);
+            SeasonTable.getColumnModel().getColumn(3).setWidth(0);
             
         } catch (SQLException e) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -127,6 +144,50 @@ public class Crops extends javax.swing.JPanel {
         EndDate.setDate(null);
         selectedSeasonId = -1;
         SeasonTable.clearSelection();
+    }
+    
+    private void loadFieldsTable() {
+        DefaultTableModel model = (DefaultTableModel) FieldTable.getModel();
+        model.setRowCount(0);
+        
+        if (model.getColumnCount() == 3) {
+            model.addColumn("ID");
+        }
+        
+        String query = "SELECT field_id, location_area, size_acres, soil_type FROM fields ORDER BY location_area";
+        
+        try (Connection conn = Database.Connection.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+            
+            while (rs.next()) {
+                int fieldId = rs.getInt("field_id");
+                String locationArea = rs.getString("location_area");
+                double sizeAcres = rs.getDouble("size_acres");
+                String soilType = rs.getString("soil_type");
+                
+                model.addRow(new Object[]{locationArea, String.format("%.2f", sizeAcres), soilType, fieldId});
+            }
+            
+            FieldTable.getColumnModel().getColumn(3).setMinWidth(0);
+            FieldTable.getColumnModel().getColumn(3).setMaxWidth(0);
+            FieldTable.getColumnModel().getColumn(3).setWidth(0);
+            
+        } catch (SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Error loading fields data: " + e.getMessage(),
+                "Database Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
+    }
+    
+    private void clearFieldFields() {
+        FieldLocation.setText("");
+        Size.setText("");
+        SoilType.setSelectedIndex(0);
+        selectedFieldId = -1;
+        FieldTable.clearSelection();
     }
 
     /**
@@ -1000,11 +1061,122 @@ public class Crops extends javax.swing.JPanel {
     }//GEN-LAST:event_UnitPriceActionPerformed
 
     private void AddFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddFieldActionPerformed
-        // TODO add your handling code here:
+        String location = FieldLocation.getText().trim();
+        String sizeStr = Size.getText().trim();
+        String soilTypeStr = (String) SoilType.getSelectedItem();
+        
+        if (location.isEmpty() || sizeStr.isEmpty() || soilTypeStr == null || soilTypeStr.equals("Select Soil Type")) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "All fields are required!",
+                "Validation Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        double sizeAcres;
+        try {
+            sizeAcres = Double.parseDouble(sizeStr);
+            if (sizeAcres <= 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Size must be greater than 0!",
+                    "Validation Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Size must be a valid number!",
+                "Validation Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        try (Connection conn = Database.Connection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(
+                 "INSERT INTO fields (location_area, size_acres, soil_type) VALUES (?, ?, ?)")) {
+            
+            pstmt.setString(1, location);
+            pstmt.setDouble(2, sizeAcres);
+            pstmt.setString(3, soilTypeStr);
+            
+            int rowsAffected = pstmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Field added successfully!",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                clearFieldFields();
+                loadFieldsTable();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Failed to add field!",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            
+        } catch (SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Database error: " + e.getMessage(),
+                "Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
     }//GEN-LAST:event_AddFieldActionPerformed
 
     private void DeleteFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteFieldActionPerformed
-        // TODO add your handling code here:
+        if (selectedFieldId == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Please select a field from the table first!",
+                "No Selection",
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+            "Are you sure you want to delete this field?\nThis action cannot be undone.",
+            "Confirm Deletion",
+            javax.swing.JOptionPane.YES_NO_OPTION,
+            javax.swing.JOptionPane.WARNING_MESSAGE);
+        
+        if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+            return;
+        }
+        
+        try (Connection conn = Database.Connection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement("DELETE FROM fields WHERE field_id = ?")) {
+            
+            pstmt.setInt(1, selectedFieldId);
+            int rowsAffected = pstmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Field deleted successfully!",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                clearFieldFields();
+                loadFieldsTable();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Failed to delete field!",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            
+        } catch (SQLException e) {
+            if (e.getMessage().contains("foreign key constraint")) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Cannot delete field! It is being used in cultivations.",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Database error: " + e.getMessage(),
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            e.printStackTrace();
+        }
     }//GEN-LAST:event_DeleteFieldActionPerformed
 
     private void CropNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CropNameActionPerformed
