@@ -17,6 +17,8 @@ public class MainInterface extends javax.swing.JFrame {
         
         jButton6.addActionListener(evt -> showCrops());
         
+        jButton7.addActionListener(evt -> showCultivation());
+        
         jButton1.addActionListener(evt -> logout());
         
     }
@@ -44,6 +46,15 @@ public class MainInterface extends javax.swing.JFrame {
         Crops crops = new Crops();
         jPanel4.setLayout(new java.awt.BorderLayout());
         jPanel4.add(crops, java.awt.BorderLayout.CENTER);
+        jPanel4.revalidate();
+        jPanel4.repaint();
+    }
+    
+    private void showCultivation() {
+        jPanel4.removeAll();
+        Cultivation cultivation = new Cultivation();
+        jPanel4.setLayout(new java.awt.BorderLayout());
+        jPanel4.add(cultivation, java.awt.BorderLayout.CENTER);
         jPanel4.revalidate();
         jPanel4.repaint();
     }
@@ -151,9 +162,9 @@ public class MainInterface extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jButton6, javax.swing.GroupLayout.DEFAULT_SIZE, 193, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton7, javax.swing.GroupLayout.DEFAULT_SIZE, 224, Short.MAX_VALUE)
+                .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
