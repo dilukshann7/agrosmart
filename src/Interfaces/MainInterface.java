@@ -19,6 +19,8 @@ public class MainInterface extends javax.swing.JFrame {
         
         jButton7.addActionListener(evt -> showCultivation());
         
+        jButton3.addActionListener(evt -> showHarvests());
+        
         jButton1.addActionListener(evt -> logout());
         
     }
@@ -55,6 +57,15 @@ public class MainInterface extends javax.swing.JFrame {
         Cultivation cultivation = new Cultivation();
         jPanel4.setLayout(new java.awt.BorderLayout());
         jPanel4.add(cultivation, java.awt.BorderLayout.CENTER);
+        jPanel4.revalidate();
+        jPanel4.repaint();
+    }
+    
+    private void showHarvests() {
+        jPanel4.removeAll();
+        Harvests harvests = new Harvests();
+        jPanel4.setLayout(new java.awt.BorderLayout());
+        jPanel4.add(harvests, java.awt.BorderLayout.CENTER);
         jPanel4.revalidate();
         jPanel4.repaint();
     }
