@@ -1083,6 +1083,13 @@ public class Crops extends javax.swing.JPanel {
                     javax.swing.JOptionPane.ERROR_MESSAGE);
                 return;
             }
+            if (sizeAcres > 999.99) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Size must be less than 1000 acres!",
+                    "Validation Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
         } catch (NumberFormatException e) {
             javax.swing.JOptionPane.showMessageDialog(this,
                 "Size must be a valid number!",

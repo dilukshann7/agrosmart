@@ -59,11 +59,9 @@ public class Connection {
             stmt.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS fields (
                     field_id INT AUTO_INCREMENT PRIMARY KEY,
-                    farmer_id INT,
                     location_area VARCHAR(100),
                     size_acres DECIMAL(5, 2),
-                    soil_type VARCHAR(50),
-                    FOREIGN KEY (farmer_id) REFERENCES farmers(farmer_id)
+                    soil_type VARCHAR(50)
                 )
             """);
 
