@@ -42,8 +42,13 @@ public class Cultivation extends javax.swing.JPanel {
                 int selectedRow = ActiveCultivationsTable.getSelectedRow();
                 if (selectedRow >= 0) {
                     DefaultTableModel model = (DefaultTableModel) ActiveCultivationsTable.getModel();
-                    if (model.getColumnCount() > 6) {
+                    if (model.getColumnCount() > 7) {
                         selectedCultivationId = (int) model.getValueAt(selectedRow, 6);
+                        String status = (String) model.getValueAt(selectedRow, 7);
+                        
+                        if (status != null) {
+                            CultivationStatus.setSelectedItem(status);
+                        }
                     }
                 }
             }
@@ -175,6 +180,7 @@ public class Cultivation extends javax.swing.JPanel {
         
         if (model.getColumnCount() == 6) {
             model.addColumn("ID");
+            model.addColumn("Status");
         }
         
         String query = """
@@ -202,6 +208,7 @@ public class Cultivation extends javax.swing.JPanel {
                 String cropName = rs.getString("crop_name");
                 java.sql.Date plantedDate = rs.getDate("planted_date");
                 java.sql.Date expectedHarvestDate = rs.getDate("expected_harvest_date");
+                String status = rs.getString("status");
                 
                 String plantedDateStr = plantedDate != null ? dateFormat.format(plantedDate) : "N/A";
                 String expectedHarvestDateStr = expectedHarvestDate != null ? dateFormat.format(expectedHarvestDate) : "N/A";
@@ -213,7 +220,8 @@ public class Cultivation extends javax.swing.JPanel {
                     cropName,
                     plantedDateStr,
                     expectedHarvestDateStr,
-                    cultivationId
+                    cultivationId,
+                    status
                 });
             }
             
@@ -221,6 +229,11 @@ public class Cultivation extends javax.swing.JPanel {
                 ActiveCultivationsTable.getColumnModel().getColumn(6).setMinWidth(0);
                 ActiveCultivationsTable.getColumnModel().getColumn(6).setMaxWidth(0);
                 ActiveCultivationsTable.getColumnModel().getColumn(6).setWidth(0);
+            }
+            if (ActiveCultivationsTable.getColumnCount() > 7) {
+                ActiveCultivationsTable.getColumnModel().getColumn(7).setMinWidth(0);
+                ActiveCultivationsTable.getColumnModel().getColumn(7).setMaxWidth(0);
+                ActiveCultivationsTable.getColumnModel().getColumn(7).setWidth(0);
             }
             
         } catch (SQLException e) {
