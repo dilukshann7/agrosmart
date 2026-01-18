@@ -68,12 +68,14 @@ public class Connection {
             stmt.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS cultivations (
                     cultivation_id INT AUTO_INCREMENT PRIMARY KEY,
+                    farmer_id INT,                              
                     field_id INT,
                     crop_id INT,
                     season_id INT,
                     planted_date DATE,
                     expected_harvest_date DATE,
                     status ENUM('PLANTED', 'GROWING', 'READY_TO_HARVEST', 'HARVESTED') DEFAULT 'PLANTED',
+                    FOREIGN KEY (farmer_id) REFERENCES farmers(farmer_id),
                     FOREIGN KEY (field_id) REFERENCES fields(field_id),
                     FOREIGN KEY (crop_id) REFERENCES crops(crop_id),
                     FOREIGN KEY (season_id) REFERENCES seasons(season_id)
