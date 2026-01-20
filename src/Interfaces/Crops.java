@@ -36,26 +36,6 @@ public class Crops extends javax.swing.JPanel {
         table.setSelectionForeground(new java.awt.Color(0, 0, 0));
         table.setShowGrid(true);
         table.setGridColor(new java.awt.Color(218, 215, 205));
-
-        javax.swing.table.DefaultTableCellRenderer renderer = new javax.swing.table.DefaultTableCellRenderer() {
-            @Override
-            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable tbl, Object value,
-                    boolean isSelected, boolean hasFocus, int row, int column) {
-                java.awt.Component c = super.getTableCellRendererComponent(tbl, value, isSelected, hasFocus, row, column);
-                if (!isSelected) {
-                    if (row % 2 == 0) {
-                        c.setBackground(new java.awt.Color(255, 255, 255));
-                    } else {
-                        c.setBackground(new java.awt.Color(245, 245, 240));
-                    }
-                }
-                return c;
-            }
-        };
-
-        for (int i = 0; i < table.getColumnCount(); i++) {
-            table.getColumnModel().getColumn(i).setCellRenderer(renderer);
-        }
     }
     
     private void setupTableListeners() {

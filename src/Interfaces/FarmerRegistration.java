@@ -10,8 +10,8 @@ public class FarmerRegistration extends javax.swing.JPanel {
 
     public FarmerRegistration() {
         initComponents();
-        styleTable();
         loadFarmersTable();
+        styleTable();
         setupTableListener();
     }
     
@@ -26,26 +26,6 @@ public class FarmerRegistration extends javax.swing.JPanel {
         FarmersTable.setSelectionForeground(new java.awt.Color(0, 0, 0));
         FarmersTable.setShowGrid(true);
         FarmersTable.setGridColor(new java.awt.Color(218, 215, 205));
-        
-        javax.swing.table.DefaultTableCellRenderer renderer = new javax.swing.table.DefaultTableCellRenderer() {
-            @Override
-            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable table, Object value,
-                    boolean isSelected, boolean hasFocus, int row, int column) {
-                java.awt.Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                if (!isSelected) {
-                    if (row % 2 == 0) {
-                        c.setBackground(new java.awt.Color(255, 255, 255));
-                    } else {
-                        c.setBackground(new java.awt.Color(245, 245, 240));
-                    }
-                }
-                return c;
-            }
-        };
-        
-        for (int i = 0; i < FarmersTable.getColumnCount(); i++) {
-            FarmersTable.getColumnModel().getColumn(i).setCellRenderer(renderer);
-        }
     }
     
     private void setupTableListener() {
@@ -63,7 +43,6 @@ public class FarmerRegistration extends javax.swing.JPanel {
     private void populateEditFields(int row) {
         DefaultTableModel model = (DefaultTableModel) FarmersTable.getModel();
         
-        String fullName = (String) model.getValueAt(row, 0);
         String contactNumber = (String) model.getValueAt(row, 1);
         String address = (String) model.getValueAt(row, 2);
         
@@ -298,20 +277,20 @@ public class FarmerRegistration extends javax.swing.JPanel {
 
         FarmersTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Name", "Contact Number", "Address", "Registered Date"
+                "Name", "Contact Number", "Address", "Registered Date", "ID"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
