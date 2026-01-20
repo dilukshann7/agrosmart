@@ -45,35 +45,12 @@ public class CropHealth extends javax.swing.JPanel {
                         String actionTaken = model.getValueAt(selectedRow, 3) != null ? 
                                            (String) model.getValueAt(selectedRow, 3) : "";
                         
-                        String uiSeverity = mapDbSeverityToUi(severity);
-                        SeverityLevelEdit.setSelectedItem(uiSeverity);
+                        SeverityLevelEdit.setSelectedItem(severity);
                         IssueDescriptionEdit.setText(actionTaken);
                     }
                 }
             }
         });
-    }
-    
-    private String mapDbSeverityToUi(String dbSeverity) {
-        if (dbSeverity == null) return "Low";
-        return switch (dbSeverity.toUpperCase()) {
-            case "LOW" -> "Low";
-            case "MEDIUM" -> "Moderate";
-            case "HIGH" -> "High";
-            case "CRITICAL" -> "Critical";
-            default -> "Low";
-        };
-    }
-    
-    private String mapUiSeverityToDb(String uiSeverity) {
-        if (uiSeverity == null) return "LOW";
-        return switch (uiSeverity) {
-            case "Low" -> "LOW";
-            case "Moderate" -> "MEDIUM";
-            case "High" -> "HIGH";
-            case "Critical" -> "CRITICAL";
-            default -> "LOW";
-        };
     }
     
     private void loadCultivationsCombo() {
@@ -160,12 +137,11 @@ public class CropHealth extends javax.swing.JPanel {
                 String actionTaken = rs.getString("action_taken");
                 
                 String logDateStr = logDate != null ? dateFormat.format(logDate) : "N/A";
-                String displaySeverity = mapDbSeverityToUi(severityLevel);
                 
                 model.addRow(new Object[]{
                     logDateStr,
                     issueDescription != null ? issueDescription : "",
-                    displaySeverity,
+                    severityLevel,
                     actionTaken != null ? actionTaken : "",
                     logId
                 });
@@ -373,12 +349,13 @@ public class CropHealth extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 12, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(CropName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(jLabel12, javax.swing.GroupLayout.DEFAULT_SIZE, 38, Short.MAX_VALUE)
-                        .addComponent(FieldName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(FieldName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(CropName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(25, 25, 25))
         );
 
@@ -430,7 +407,7 @@ public class CropHealth extends javax.swing.JPanel {
         jLabel16.setText("Severity Level");
 
         SeverityLevelEdit.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
-        SeverityLevelEdit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Low", "Moderate", "High", "Critical" }));
+        SeverityLevelEdit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "LOW", "MEDIUM", "HIGH", "CRITICAL" }));
 
         jLabel17.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(0, 0, 0));
@@ -533,7 +510,7 @@ public class CropHealth extends javax.swing.JPanel {
         jLabel15.setText("Issue Description");
 
         SeverityLevel.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
-        SeverityLevel.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Low", "Moderate", "High", "Critical" }));
+        SeverityLevel.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "LOW", "MEDIUM", "HIGH", "CRITICAL" }));
 
         IssueDescription.setColumns(20);
         IssueDescription.setFont(new java.awt.Font("Geist", 1, 14)); // NOI18N
@@ -683,7 +660,7 @@ public class CropHealth extends javax.swing.JPanel {
         Integer cultivationId = cultivationIdMap.get(selectedCultivation);
         if (cultivationId == null) return;
 
-        String severity = mapUiSeverityToDb((String) SeverityLevel.getSelectedItem());
+        String severity = (String) SeverityLevel.getSelectedItem();
         String issue = IssueDescription.getText().trim();
         
         if (issue.isEmpty()) {
@@ -718,7 +695,7 @@ public class CropHealth extends javax.swing.JPanel {
             return;
         }
         
-        String severity = mapUiSeverityToDb((String) SeverityLevelEdit.getSelectedItem());
+        String severity = (String) SeverityLevelEdit.getSelectedItem();
         String action = IssueDescriptionEdit.getText().trim();
         
         try (Connection conn = Database.Connection.getConnection();
