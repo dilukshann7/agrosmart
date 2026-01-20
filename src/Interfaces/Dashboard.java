@@ -1,12 +1,8 @@
 package Interfaces;
 
-import java.io.File;
 import java.sql.*;
-import java.util.HashMap;
-import java.util.Map;
 import javax.swing.JOptionPane;
 import net.sf.jasperreports.engine.*;
-import net.sf.jasperreports.engine.util.JRLoader;
 import net.sf.jasperreports.view.JasperViewer;
 
 public class Dashboard extends javax.swing.JPanel {
@@ -118,8 +114,6 @@ public class Dashboard extends javax.swing.JPanel {
         GenerateSeasonalCropProductivityReportMonth = new javax.swing.JButton();
         GenerateFarmersDetailsReport = new javax.swing.JButton();
         jLabel10 = new javax.swing.JLabel();
-        GenerateCropHealthLogsReport = new javax.swing.JButton();
-        jLabel11 = new javax.swing.JLabel();
         GenerateSeasonalCropProductivityReportYear = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -403,23 +397,6 @@ public class Dashboard extends javax.swing.JPanel {
         jLabel10.setForeground(new java.awt.Color(0, 0, 0));
         jLabel10.setText("Farmer Quality & Performance");
 
-        GenerateCropHealthLogsReport.setBackground(new java.awt.Color(58, 90, 64));
-        GenerateCropHealthLogsReport.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
-        GenerateCropHealthLogsReport.setForeground(new java.awt.Color(255, 255, 255));
-        GenerateCropHealthLogsReport.setText("Generate");
-        GenerateCropHealthLogsReport.setBorder(null);
-        GenerateCropHealthLogsReport.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        GenerateCropHealthLogsReport.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                GenerateCropHealthLogsReportActionPerformed(evt);
-            }
-        });
-
-        jLabel11.setBackground(new java.awt.Color(0, 0, 0));
-        jLabel11.setFont(new java.awt.Font("Geist ExtraBold", 1, 18)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel11.setText("Crop Health Logs");
-
         GenerateSeasonalCropProductivityReportYear.setBackground(new java.awt.Color(58, 90, 64));
         GenerateSeasonalCropProductivityReportYear.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
         GenerateSeasonalCropProductivityReportYear.setForeground(new java.awt.Color(255, 255, 255));
@@ -439,34 +416,25 @@ public class Dashboard extends javax.swing.JPanel {
             .addGroup(jPanel7Layout.createSequentialGroup()
                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addGap(16, 16, 16)
-                        .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(GenerateFarmersDetailsReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel7Layout.createSequentialGroup()
+                                .addGap(16, 16, 16)
+                                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel7Layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 299, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 12, Short.MAX_VALUE))
                     .addGroup(jPanel7Layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(GenerateFarmersDetailsReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jSeparator4)
                             .addGroup(jPanel7Layout.createSequentialGroup()
                                 .addGap(6, 6, 6)
-                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel9)
-                                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 299, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jLabel9)
                                 .addGap(0, 0, Short.MAX_VALUE))
-                            .addGroup(jPanel7Layout.createSequentialGroup()
-                                .addComponent(GenerateSeasonalCropProductivityReportMonth, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(GenerateSeasonalCropProductivityReportYear, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(GenerateCropHealthLogsReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addGroup(jPanel7Layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addComponent(jLabel11)
-                                .addGap(0, 0, Short.MAX_VALUE)))))
+                            .addComponent(GenerateSeasonalCropProductivityReportMonth, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(GenerateSeasonalCropProductivityReportYear, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap())
         );
         jPanel7Layout.setVerticalGroup(
@@ -479,18 +447,14 @@ public class Dashboard extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(GenerateSeasonalCropProductivityReportMonth, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(GenerateSeasonalCropProductivityReportYear, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addComponent(GenerateSeasonalCropProductivityReportMonth, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
+                .addComponent(GenerateSeasonalCropProductivityReportYear, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(30, 30, 30)
                 .addComponent(jLabel10)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(GenerateFarmersDetailsReport, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel11)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(GenerateCropHealthLogsReport, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(21, Short.MAX_VALUE))
+                .addComponent(GenerateFarmersDetailsReport, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(47, 47, 47))
         );
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -579,10 +543,6 @@ public class Dashboard extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_GenerateFarmersDetailsReportActionPerformed
 
-    private void GenerateCropHealthLogsReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateCropHealthLogsReportActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_GenerateCropHealthLogsReportActionPerformed
-
     private void GenerateSeasonalCropProductivityReportYearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateSeasonalCropProductivityReportYearActionPerformed
         String reportPath = "jasperreports/agrosmart_seasonal_crop_yield_year.jrxml";
         try {
@@ -602,7 +562,6 @@ public class Dashboard extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel ActiveFarmers;
     private javax.swing.JLabel CurrentSeason;
-    private javax.swing.JButton GenerateCropHealthLogsReport;
     private javax.swing.JButton GenerateFarmersDetailsReport;
     private javax.swing.JButton GenerateSeasonalCropProductivityReportMonth;
     private javax.swing.JButton GenerateSeasonalCropProductivityReportYear;
@@ -610,7 +569,6 @@ public class Dashboard extends javax.swing.JPanel {
     private javax.swing.JTable RecentCultivationActivitiesTable;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
