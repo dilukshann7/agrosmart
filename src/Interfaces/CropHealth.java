@@ -22,6 +22,7 @@ public class CropHealth extends javax.swing.JPanel {
     private void setupListeners() {
         SelectCultivation.addActionListener(evt -> {
             String selected = (String) SelectCultivation.getSelectedItem();
+            
             if (selected != null && !selected.equals("Select Cultivation")) {
                 CropName.setText(cultivationCropMap.getOrDefault(selected, ""));
                 FieldName.setText(cultivationFieldMap.getOrDefault(selected, ""));
@@ -37,8 +38,10 @@ public class CropHealth extends javax.swing.JPanel {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 int selectedRow = CropHealthLogsTable.getSelectedRow();
+                
                 if (selectedRow >= 0) {
                     DefaultTableModel model = (DefaultTableModel) CropHealthLogsTable.getModel();
+                    
                     if (model.getColumnCount() > 4) {
                         selectedLogId = (int) model.getValueAt(selectedRow, 4);
                         String severity = (String) model.getValueAt(selectedRow, 2);
@@ -73,6 +76,7 @@ public class CropHealth extends javax.swing.JPanel {
         
         try (Connection conn = Database.Connection.getConnection();
              Statement stmt = conn.createStatement();
+                
              ResultSet rs = stmt.executeQuery(query)) {
             
             while (rs.next()) {
@@ -92,6 +96,7 @@ public class CropHealth extends javax.swing.JPanel {
                 "Error loading cultivations: " + e.getMessage(),
                 "Database Error",
                 javax.swing.JOptionPane.ERROR_MESSAGE);
+            
             e.printStackTrace();
         }
     }
@@ -131,7 +136,9 @@ public class CropHealth extends javax.swing.JPanel {
             
             while (rs.next()) {
                 int logId = rs.getInt("log_id");
+                
                 java.sql.Date logDate = rs.getDate("log_date");
+                
                 String issueDescription = rs.getString("issue_description");
                 String severityLevel = rs.getString("severity_level");
                 String actionTaken = rs.getString("action_taken");

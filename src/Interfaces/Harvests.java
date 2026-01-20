@@ -603,7 +603,6 @@ public class Harvests extends javax.swing.JPanel {
         String grade = (String) QualitySelect.getSelectedItem();
         String totalPaymentStr = TotalPayment.getText().trim();
         
-        // Validation
         if (selectedCultivation == null || selectedCultivation.equals("Select Cultivation")) {
             javax.swing.JOptionPane.showMessageDialog(this,
                 "Please select a cultivation!",
@@ -652,7 +651,7 @@ public class Harvests extends javax.swing.JPanel {
                 totalPayment = Double.parseDouble(totalPaymentStr);
             }
         } catch (NumberFormatException e) {
-            // Use 0 if parsing fails
+            totalPayment = 0.0;
         }
         
         Integer cultivationId = cultivationIdMap.get(selectedCultivation);
