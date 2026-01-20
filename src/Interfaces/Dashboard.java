@@ -1,6 +1,13 @@
 package Interfaces;
 
+import java.io.File;
 import java.sql.*;
+import java.util.HashMap;
+import java.util.Map;
+import javax.swing.JOptionPane;
+import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.util.JRLoader;
+import net.sf.jasperreports.view.JasperViewer;
 
 public class Dashboard extends javax.swing.JPanel {
 
@@ -494,7 +501,18 @@ public class Dashboard extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void GenerateSeasonalCropProductivityReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateSeasonalCropProductivityReportActionPerformed
-        
+        String reportPath = "jasperreports/agrosmart_seasonal_crop_yield.jrxml";
+        try {
+            JasperReport jasperReport = JasperCompileManager.compileReport(reportPath);
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, null, Database.Connection.getConnection());
+
+            JasperViewer.viewReport(jasperPrint, false);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Error generating report: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+
     }//GEN-LAST:event_GenerateSeasonalCropProductivityReportActionPerformed
 
     private void GenerateFarmersDetailsReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateFarmersDetailsReportActionPerformed
