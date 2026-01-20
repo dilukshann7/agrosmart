@@ -36,8 +36,11 @@ jobs:
 
       - name: List portable output
         run: |
-          dir dist\portable
-          dir dist\portable\AgroSmart
+          dir dist\\portable
+          dir dist\\portable\\AgroSmart
+          echo.
+          echo Checking for jasperreports folder:
+          dir dist\\portable\\AgroSmart\\jasperreports
         shell: cmd
 
       - name: Create ZIP archive

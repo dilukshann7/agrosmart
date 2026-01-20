@@ -104,6 +104,12 @@
                 <include name="fonts/**/*.otf"/>
             </fileset>
             
+            <!-- Include JasperReports files -->
+            <fileset dir=".">
+                <include name="jasperreports/**/*.jrxml"/>
+                <include name="jasperreports/**/*.jasper"/>
+            </fileset>
+            
             <!-- Set the main class in manifest -->
             <manifest>
                 <attribute name="Main-Class" value="AgroSmart"/>
@@ -174,6 +180,14 @@
             <arg value="--app-version"/>
             <arg value="1.0"/>
         </exec>
+        
+        <!-- Copy jasperreports folder to portable app directory -->
+        <copy todir="${dist.dir}/portable/AgroSmart/jasperreports">
+            <fileset dir="jasperreports">
+                <include name="**/*.jrxml"/>
+                <include name="**/*.jasper"/>
+            </fileset>
+        </copy>
         
         <echo message="Portable application created in: ${dist.dir}/portable/AgroSmart"/>
         <echo message="Run ${dist.dir}/portable/AgroSmart/AgroSmart.exe"/>
