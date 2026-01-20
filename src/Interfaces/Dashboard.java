@@ -88,6 +88,7 @@ public class Dashboard extends javax.swing.JPanel {
         jLabel10 = new javax.swing.JLabel();
         GenerateCropHealthLogsReport = new javax.swing.JButton();
         jLabel11 = new javax.swing.JLabel();
+        GenerateSeasonalCropProductivityReport1 = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -344,7 +345,7 @@ public class Dashboard extends javax.swing.JPanel {
         GenerateSeasonalCropProductivityReport.setBackground(new java.awt.Color(58, 90, 64));
         GenerateSeasonalCropProductivityReport.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
         GenerateSeasonalCropProductivityReport.setForeground(new java.awt.Color(255, 255, 255));
-        GenerateSeasonalCropProductivityReport.setText("Generate");
+        GenerateSeasonalCropProductivityReport.setText("Last Month");
         GenerateSeasonalCropProductivityReport.setBorder(null);
         GenerateSeasonalCropProductivityReport.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         GenerateSeasonalCropProductivityReport.addActionListener(new java.awt.event.ActionListener() {
@@ -387,6 +388,18 @@ public class Dashboard extends javax.swing.JPanel {
         jLabel11.setForeground(new java.awt.Color(0, 0, 0));
         jLabel11.setText("Crop Health Logs");
 
+        GenerateSeasonalCropProductivityReport1.setBackground(new java.awt.Color(58, 90, 64));
+        GenerateSeasonalCropProductivityReport1.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
+        GenerateSeasonalCropProductivityReport1.setForeground(new java.awt.Color(255, 255, 255));
+        GenerateSeasonalCropProductivityReport1.setText("Last Year");
+        GenerateSeasonalCropProductivityReport1.setBorder(null);
+        GenerateSeasonalCropProductivityReport1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        GenerateSeasonalCropProductivityReport1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                GenerateSeasonalCropProductivityReport1ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
         jPanel7Layout.setHorizontalGroup(
@@ -396,21 +409,24 @@ public class Dashboard extends javax.swing.JPanel {
                     .addGroup(jPanel7Layout.createSequentialGroup()
                         .addGap(16, 16, 16)
                         .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 12, Short.MAX_VALUE))
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel7Layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(GenerateFarmersDetailsReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel7Layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(GenerateSeasonalCropProductivityReport, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jSeparator4)
                             .addGroup(jPanel7Layout.createSequentialGroup()
                                 .addGap(6, 6, 6)
                                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel10)
                                     .addComponent(jLabel9))
-                                .addGap(0, 0, Short.MAX_VALUE))))
+                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addGroup(jPanel7Layout.createSequentialGroup()
+                                .addComponent(GenerateSeasonalCropProductivityReport, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(GenerateSeasonalCropProductivityReport1, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel7Layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -431,7 +447,9 @@ public class Dashboard extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(GenerateSeasonalCropProductivityReport, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(GenerateSeasonalCropProductivityReport, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(GenerateSeasonalCropProductivityReport1, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jLabel10)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -523,6 +541,10 @@ public class Dashboard extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_GenerateCropHealthLogsReportActionPerformed
 
+    private void GenerateSeasonalCropProductivityReport1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateSeasonalCropProductivityReport1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_GenerateSeasonalCropProductivityReport1ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel ActiveFarmers;
@@ -530,6 +552,7 @@ public class Dashboard extends javax.swing.JPanel {
     private javax.swing.JButton GenerateCropHealthLogsReport;
     private javax.swing.JButton GenerateFarmersDetailsReport;
     private javax.swing.JButton GenerateSeasonalCropProductivityReport;
+    private javax.swing.JButton GenerateSeasonalCropProductivityReport1;
     private javax.swing.JLabel PendingHarvests;
     private javax.swing.JTable RecentCultivationActivitiesTable;
     private javax.swing.JLabel jLabel1;
