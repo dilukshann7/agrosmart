@@ -9,7 +9,39 @@ public class Dashboard extends javax.swing.JPanel {
 
     public Dashboard() {
         initComponents();
+        styleTable();
         loadDashboardData();
+    }
+    
+    private void styleTable() {
+        RecentCultivationActivitiesTable.setRowHeight(28);
+        RecentCultivationActivitiesTable.setFont(new java.awt.Font("Geist", 0, 14));
+        RecentCultivationActivitiesTable.getTableHeader().setFont(new java.awt.Font("Geist", 1, 14));
+        RecentCultivationActivitiesTable.getTableHeader().setBackground(new java.awt.Color(88, 129, 87));
+        RecentCultivationActivitiesTable.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        RecentCultivationActivitiesTable.setBackground(new java.awt.Color(255, 255, 255));
+        RecentCultivationActivitiesTable.setSelectionBackground(new java.awt.Color(163, 177, 138));
+        RecentCultivationActivitiesTable.setSelectionForeground(new java.awt.Color(0, 0, 0));
+        RecentCultivationActivitiesTable.setShowGrid(true);
+        RecentCultivationActivitiesTable.setGridColor(new java.awt.Color(218, 215, 205));
+        javax.swing.table.DefaultTableCellRenderer renderer = new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                java.awt.Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                if (!isSelected) {
+                    if (row % 2 == 0) {
+                        c.setBackground(new java.awt.Color(255, 255, 255));
+                    } else {
+                        c.setBackground(new java.awt.Color(245, 245, 240));
+                    }
+                }
+                return c;
+            }
+        };
+        for (int i = 0; i < RecentCultivationActivitiesTable.getColumnCount(); i++) {
+            RecentCultivationActivitiesTable.getColumnModel().getColumn(i).setCellRenderer(renderer);
+        }
     }
     
     private void loadDashboardData() {

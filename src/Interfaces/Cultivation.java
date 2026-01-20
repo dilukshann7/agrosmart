@@ -18,6 +18,7 @@ public class Cultivation extends javax.swing.JPanel {
 
     public Cultivation() {
         initComponents();
+        styleTable();
         initializeStatusCombo();
         loadFarmersCombo();
         loadFieldsCombo();
@@ -25,6 +26,39 @@ public class Cultivation extends javax.swing.JPanel {
         loadCropsCombo();
         loadCultivationsTable();
         setupListeners();
+    }
+    
+    private void styleTable() {
+        ActiveCultivationsTable.setRowHeight(28);
+        ActiveCultivationsTable.setFont(new java.awt.Font("Geist", 0, 14));
+        ActiveCultivationsTable.getTableHeader().setFont(new java.awt.Font("Geist", 1, 14));
+        ActiveCultivationsTable.getTableHeader().setBackground(new java.awt.Color(88, 129, 87));
+        ActiveCultivationsTable.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        ActiveCultivationsTable.setBackground(new java.awt.Color(255, 255, 255));
+        ActiveCultivationsTable.setSelectionBackground(new java.awt.Color(163, 177, 138));
+        ActiveCultivationsTable.setSelectionForeground(new java.awt.Color(0, 0, 0));
+        ActiveCultivationsTable.setShowGrid(true);
+        ActiveCultivationsTable.setGridColor(new java.awt.Color(218, 215, 205));
+       
+        javax.swing.table.DefaultTableCellRenderer renderer = new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                java.awt.Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                if (!isSelected) {
+                    if (row % 2 == 0) {
+                        c.setBackground(new java.awt.Color(255, 255, 255));
+                    } else {
+                        c.setBackground(new java.awt.Color(245, 245, 240));
+                    }
+                }
+                return c;
+            }
+        };
+        
+        for (int i = 0; i < ActiveCultivationsTable.getColumnCount(); i++) {
+            ActiveCultivationsTable.getColumnModel().getColumn(i).setCellRenderer(renderer);
+        }
     }
     
     private void initializeStatusCombo() {

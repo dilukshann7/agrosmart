@@ -10,8 +10,42 @@ public class FarmerRegistration extends javax.swing.JPanel {
 
     public FarmerRegistration() {
         initComponents();
+        styleTable();
         loadFarmersTable();
         setupTableListener();
+    }
+    
+    private void styleTable() {
+        FarmersTable.setRowHeight(28);
+        FarmersTable.setFont(new java.awt.Font("Geist", 0, 14));
+        FarmersTable.getTableHeader().setFont(new java.awt.Font("Geist", 1, 14));
+        FarmersTable.getTableHeader().setBackground(new java.awt.Color(88, 129, 87));
+        FarmersTable.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        FarmersTable.setBackground(new java.awt.Color(255, 255, 255));
+        FarmersTable.setSelectionBackground(new java.awt.Color(163, 177, 138));
+        FarmersTable.setSelectionForeground(new java.awt.Color(0, 0, 0));
+        FarmersTable.setShowGrid(true);
+        FarmersTable.setGridColor(new java.awt.Color(218, 215, 205));
+        
+        javax.swing.table.DefaultTableCellRenderer renderer = new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                java.awt.Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                if (!isSelected) {
+                    if (row % 2 == 0) {
+                        c.setBackground(new java.awt.Color(255, 255, 255));
+                    } else {
+                        c.setBackground(new java.awt.Color(245, 245, 240));
+                    }
+                }
+                return c;
+            }
+        };
+        
+        for (int i = 0; i < FarmersTable.getColumnCount(); i++) {
+            FarmersTable.getColumnModel().getColumn(i).setCellRenderer(renderer);
+        }
     }
     
     private void setupTableListener() {

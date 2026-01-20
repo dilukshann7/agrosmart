@@ -12,10 +12,50 @@ public class Crops extends javax.swing.JPanel {
 
     public Crops() {
         initComponents();
+        styleTables();
         loadCropsTable();
         loadSeasonsTable();
         loadFieldsTable();
         setupTableListeners();
+    }
+    
+    private void styleTables() {
+        styleTable(CropTable);
+        styleTable(SeasonTable);
+        styleTable(FieldTable);
+    }
+    
+    private void styleTable(javax.swing.JTable table) {
+        table.setRowHeight(28);      
+        table.setFont(new java.awt.Font("Geist", 0, 14));
+        table.getTableHeader().setFont(new java.awt.Font("Geist", 1, 14));
+        table.getTableHeader().setBackground(new java.awt.Color(88, 129, 87));
+        table.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        table.setBackground(new java.awt.Color(255, 255, 255));
+        table.setSelectionBackground(new java.awt.Color(163, 177, 138));
+        table.setSelectionForeground(new java.awt.Color(0, 0, 0));
+        table.setShowGrid(true);
+        table.setGridColor(new java.awt.Color(218, 215, 205));
+
+        javax.swing.table.DefaultTableCellRenderer renderer = new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable tbl, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                java.awt.Component c = super.getTableCellRendererComponent(tbl, value, isSelected, hasFocus, row, column);
+                if (!isSelected) {
+                    if (row % 2 == 0) {
+                        c.setBackground(new java.awt.Color(255, 255, 255));
+                    } else {
+                        c.setBackground(new java.awt.Color(245, 245, 240));
+                    }
+                }
+                return c;
+            }
+        };
+
+        for (int i = 0; i < table.getColumnCount(); i++) {
+            table.getColumnModel().getColumn(i).setCellRenderer(renderer);
+        }
     }
     
     private void setupTableListeners() {
