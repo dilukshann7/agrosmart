@@ -170,9 +170,21 @@ new SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date())]]></expression>
 	</detail>
 	<columnFooter height="45" splitType="Stretch"/>
 	<pageFooter height="10" splitType="Stretch"/>
-	<summary height="240" splitType="Stretch">
+	<summary height="297" splitType="Stretch">
 		<element kind="staticText" uuid="1cbaecb7-9770-4f1b-9608-b92f9b9631cc" x="180" y="0" width="200" height="30" fontName="Geist" fontSize="18.0">
 			<text><![CDATA[Total Yield (KG) Chart]]></text>
+		</element>
+		<element kind="chart" chartType="bar" uuid="f59c3ada-6578-4200-a597-b38a8281a962" x="0" y="30" width="550" height="267" evaluationTime="Report">
+			<dataset kind="category" resetGroup="SeasonGroup" incrementGroup="SeasonGroup" resetType="Report">
+				<series>
+					<seriesExpression><![CDATA[$F{Season}]]></seriesExpression>
+					<categoryExpression><![CDATA[$F{Crop}]]></categoryExpression>
+					<valueExpression><![CDATA[$F{Individual_Weight}]]></valueExpression>
+				</series>
+			</dataset>
+			<plot categoryAxisLabelColor="#000000" categoryAxisTickLabelColor="#000000" categoryAxisLineColor="#000000" valueAxisLabelColor="#000000" valueAxisTickLabelColor="#000000" valueAxisLineColor="#000000">
+				<itemLabel/>
+			</plot>
 		</element>
 	</summary>
 </jasperReport>
