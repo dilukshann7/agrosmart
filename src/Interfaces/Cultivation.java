@@ -285,6 +285,8 @@ public class Cultivation extends javax.swing.JPanel {
         ActiveCultivationsTable = new javax.swing.JTable();
         jLabel11 = new javax.swing.JLabel();
         CultivationStatus = new javax.swing.JComboBox<>();
+        DeleteCultivation = new javax.swing.JButton();
+        UpdateCultivation = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(218, 215, 205));
 
@@ -450,13 +452,13 @@ public class Cultivation extends javax.swing.JPanel {
                     .addComponent(PlantingDate, javax.swing.GroupLayout.DEFAULT_SIZE, 38, Short.MAX_VALUE))
                 .addGap(57, 57, 57)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, 38, Short.MAX_VALUE)
+                    .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(ExpectedHarvestDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(35, 35, 35)
-                .addComponent(AddCultivation, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(45, 45, 45)
+                .addComponent(AddCultivation, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(ClearCultivation, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(7, 7, 7))
+                .addContainerGap())
         );
 
         jPanel3.setBackground(new java.awt.Color(88, 129, 87));
@@ -511,32 +513,61 @@ public class Cultivation extends javax.swing.JPanel {
         CultivationStatus.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
         CultivationStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Planned", "Planted", "Growing", "Harvested", "Completed", "Abandoned" }));
 
+        DeleteCultivation.setBackground(new java.awt.Color(218, 215, 205));
+        DeleteCultivation.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
+        DeleteCultivation.setForeground(new java.awt.Color(255, 0, 0));
+        DeleteCultivation.setText("Delete Cultivation");
+        DeleteCultivation.setBorder(null);
+        DeleteCultivation.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        DeleteCultivation.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                DeleteCultivationActionPerformed(evt);
+            }
+        });
+
+        UpdateCultivation.setBackground(new java.awt.Color(58, 90, 64));
+        UpdateCultivation.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
+        UpdateCultivation.setForeground(new java.awt.Color(0, 0, 0));
+        UpdateCultivation.setText("Update Cultivation");
+        UpdateCultivation.setBorder(null);
+        UpdateCultivation.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        UpdateCultivation.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                UpdateCultivationActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(191, 191, 191)
-                .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(CultivationStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(163, Short.MAX_VALUE))
-            .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGap(14, 14, 14)
-                        .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGap(14, 14, 14)
+                                .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGap(191, 191, 191)
+                                .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(CultivationStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 157, Short.MAX_VALUE))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jSeparator2, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jScrollPane1))))
+                            .addComponent(jScrollPane1)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(DeleteCultivation, javax.swing.GroupLayout.PREFERRED_SIZE, 304, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(UpdateCultivation, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                 .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel10)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -547,7 +578,11 @@ public class Cultivation extends javax.swing.JPanel {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(CultivationStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(UpdateCultivation, javax.swing.GroupLayout.DEFAULT_SIZE, 47, Short.MAX_VALUE)
+                    .addComponent(DeleteCultivation, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -690,18 +725,123 @@ public class Cultivation extends javax.swing.JPanel {
         clearFields();
     }//GEN-LAST:event_ClearCultivationActionPerformed
 
+    private void DeleteCultivationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteCultivationActionPerformed
+        if (selectedCultivationId == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Please select a cultivation to delete!",
+                "No Selection",
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+            "Are you sure you want to delete this cultivation?",
+            "Confirm Delete",
+            javax.swing.JOptionPane.YES_NO_OPTION,
+            javax.swing.JOptionPane.WARNING_MESSAGE);
+        
+        if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+            return;
+        }
+        
+        String deleteQuery = "DELETE FROM cultivations WHERE cultivation_id = ?";
+        
+        try (Connection conn = Database.Connection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(deleteQuery)) {
+            
+            pstmt.setInt(1, selectedCultivationId);
+            
+            int rowsAffected = pstmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Cultivation deleted successfully!",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                clearFields();
+                loadCultivationsTable();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Failed to delete cultivation!",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            
+        } catch (SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Database error: " + e.getMessage(),
+                "Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_DeleteCultivationActionPerformed
+
+    private void UpdateCultivationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateCultivationActionPerformed
+        if (selectedCultivationId == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Please select a cultivation to update!",
+                "No Selection",
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        String selectedStatus = (String) CultivationStatus.getSelectedItem();
+        
+        if (selectedStatus == null || selectedStatus.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Please select a status!",
+                "Validation Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        String updateQuery = "UPDATE cultivations SET status = ? WHERE cultivation_id = ?";
+        
+        try (Connection conn = Database.Connection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(updateQuery)) {
+            
+            pstmt.setString(1, selectedStatus);
+            pstmt.setInt(2, selectedCultivationId);
+            
+            int rowsAffected = pstmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Cultivation status updated successfully!",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                clearFields();
+                loadCultivationsTable();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Failed to update cultivation!",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            
+        } catch (SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Database error: " + e.getMessage(),
+                "Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_UpdateCultivationActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTable ActiveCultivationsTable;
     private javax.swing.JButton AddCultivation;
     private javax.swing.JButton ClearCultivation;
     private javax.swing.JComboBox<String> CultivationStatus;
+    private javax.swing.JButton DeleteCultivation;
     private javax.swing.JTextField ExpectedHarvestDate;
     private com.toedter.calendar.JDateChooser PlantingDate;
     private javax.swing.JComboBox<String> SelectCrop;
     private javax.swing.JComboBox<String> SelectFarmer;
     private javax.swing.JComboBox<String> SelectField;
     private javax.swing.JComboBox<String> SelectSeason;
+    private javax.swing.JButton UpdateCultivation;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel3;
