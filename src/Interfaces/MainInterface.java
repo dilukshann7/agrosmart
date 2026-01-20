@@ -21,6 +21,8 @@ public class MainInterface extends javax.swing.JFrame {
         
         jButton3.addActionListener(evt -> showHarvests());
         
+        jButton5.addActionListener(evt -> showCropHealth());
+        
         jButton1.addActionListener(evt -> logout());
         
     }
@@ -66,6 +68,15 @@ public class MainInterface extends javax.swing.JFrame {
         Harvests harvests = new Harvests();
         jPanel4.setLayout(new java.awt.BorderLayout());
         jPanel4.add(harvests, java.awt.BorderLayout.CENTER);
+        jPanel4.revalidate();
+        jPanel4.repaint();
+    }
+    
+    private void showCropHealth() {
+        jPanel4.removeAll();
+        CropHealth cropHealth = new CropHealth();
+        jPanel4.setLayout(new java.awt.BorderLayout());
+        jPanel4.add(cropHealth, java.awt.BorderLayout.CENTER);
         jPanel4.revalidate();
         jPanel4.repaint();
     }
@@ -148,7 +159,7 @@ public class MainInterface extends javax.swing.JFrame {
         jButton5.setBackground(new java.awt.Color(218, 215, 205));
         jButton5.setFont(new java.awt.Font("Geist Black", 1, 18)); // NOI18N
         jButton5.setForeground(new java.awt.Color(0, 0, 0));
-        jButton5.setText("Reports");
+        jButton5.setText("Crop Health");
         jButton5.setBorder(null);
 
         jButton6.setBackground(new java.awt.Color(218, 215, 205));
@@ -275,7 +286,6 @@ public class MainInterface extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton4ActionPerformed
 
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
@@ -292,7 +302,6 @@ public class MainInterface extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new MainInterface().setVisible(true));
     }
 

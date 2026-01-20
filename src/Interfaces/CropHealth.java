@@ -20,7 +20,6 @@ public class CropHealth extends javax.swing.JPanel {
     }
     
     private void setupListeners() {
-        // Listener for cultivation selection to load crop/field info and health logs
         SelectCultivation.addActionListener(evt -> {
             String selected = (String) SelectCultivation.getSelectedItem();
             if (selected != null && !selected.equals("Select Cultivation")) {
@@ -34,7 +33,6 @@ public class CropHealth extends javax.swing.JPanel {
             }
         });
         
-        // Listener for table row selection to populate edit fields
         CropHealthLogsTable.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -47,7 +45,6 @@ public class CropHealth extends javax.swing.JPanel {
                         String actionTaken = model.getValueAt(selectedRow, 3) != null ? 
                                            (String) model.getValueAt(selectedRow, 3) : "";
                         
-                        // Map DB severity to UI severity
                         String uiSeverity = mapDbSeverityToUi(severity);
                         SeverityLevelEdit.setSelectedItem(uiSeverity);
                         IssueDescriptionEdit.setText(actionTaken);
@@ -126,7 +123,6 @@ public class CropHealth extends javax.swing.JPanel {
         DefaultTableModel model = (DefaultTableModel) CropHealthLogsTable.getModel();
         model.setRowCount(0);
         
-        // Add hidden column for log_id if not exists
         if (model.getColumnCount() == 4) {
             model.addColumn("ID");
         }
@@ -175,7 +171,6 @@ public class CropHealth extends javax.swing.JPanel {
                 });
             }
             
-            // Hide the ID column
             if (CropHealthLogsTable.getColumnCount() > 4) {
                 CropHealthLogsTable.getColumnModel().getColumn(4).setMinWidth(0);
                 CropHealthLogsTable.getColumnModel().getColumn(4).setMaxWidth(0);
@@ -675,15 +670,81 @@ public class CropHealth extends javax.swing.JPanel {
     }//GEN-LAST:event_FieldNameActionPerformed
 
     private void ClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClearActionPerformed
-        
+        clearFields();
     }//GEN-LAST:event_ClearActionPerformed
 
     private void LogIssueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogIssueActionPerformed
-    
+        String selectedCultivation = (String) SelectCultivation.getSelectedItem();
+        if (selectedCultivation == null || selectedCultivation.equals("Select Cultivation")) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a cultivation first.", "Validation Error", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        Integer cultivationId = cultivationIdMap.get(selectedCultivation);
+        if (cultivationId == null) return;
+
+        String severity = mapUiSeverityToDb((String) SeverityLevel.getSelectedItem());
+        String issue = IssueDescription.getText().trim();
+        
+        if (issue.isEmpty()) {
+             javax.swing.JOptionPane.showMessageDialog(this, "Please describe the issue.", "Validation Error", javax.swing.JOptionPane.WARNING_MESSAGE);
+             return;
+        }
+
+        try (Connection conn = Database.Connection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(
+                 "INSERT INTO crop_health_logs (cultivation_id, log_date, issue_description, severity_level, action_taken) VALUES (?, CURDATE(), ?, ?, '')")) {
+            
+            pstmt.setInt(1, cultivationId);
+            pstmt.setString(2, issue);
+            pstmt.setString(3, severity);
+            
+            pstmt.executeUpdate();
+            
+            javax.swing.JOptionPane.showMessageDialog(this, "Health issue logged successfully.");
+            loadCropHealthLogsTable();
+            SeverityLevel.setSelectedIndex(0);
+            IssueDescription.setText("");
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+            javax.swing.JOptionPane.showMessageDialog(this, "Error logging issue: " + e.getMessage(), "Database Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_LogIssueActionPerformed
 
     private void UpdateIssueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateIssueActionPerformed
-        // TODO add your handling code here:
+        if (selectedLogId == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a log entry from the table to update.", "Selection Error", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        String severity = mapUiSeverityToDb((String) SeverityLevelEdit.getSelectedItem());
+        String action = IssueDescriptionEdit.getText().trim();
+        
+        try (Connection conn = Database.Connection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(
+                 "UPDATE crop_health_logs SET severity_level = ?, action_taken = ? WHERE log_id = ?")) {
+            
+            pstmt.setString(1, severity);
+            pstmt.setString(2, action);
+            pstmt.setInt(3, selectedLogId);
+            
+            int rows = pstmt.executeUpdate();
+            
+            if (rows > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Issue updated successfully.");
+                loadCropHealthLogsTable();
+                SeverityLevelEdit.setSelectedIndex(0);
+                IssueDescriptionEdit.setText("");
+                selectedLogId = -1;
+                CropHealthLogsTable.clearSelection();
+            } else {
+                 javax.swing.JOptionPane.showMessageDialog(this, "Error: Record not found.", "Database Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            javax.swing.JOptionPane.showMessageDialog(this, "Error updating issue: " + e.getMessage(), "Database Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_UpdateIssueActionPerformed
 
 
