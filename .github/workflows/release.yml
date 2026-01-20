@@ -36,15 +36,15 @@ jobs:
 
       - name: List portable output
         run: |
-          dir build\dist\portable
-          dir build\dist\portable\AgroSmart
+          dir dist\portable
+          dir dist\portable\AgroSmart
         shell: cmd
 
       - name: Create ZIP archive
         run: |
-          cd build\dist\portable
+          cd dist\portable
           Compress-Archive -Path AgroSmart -DestinationPath AgroSmart-portable.zip
-          Move-Item AgroSmart-portable.zip ..\..\..\AgroSmart-portable.zip
+          Move-Item AgroSmart-portable.zip ..\..\AgroSmart-portable.zip
         shell: pwsh
 
       - name: Get version from tag or use timestamp
