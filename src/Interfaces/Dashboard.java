@@ -43,6 +43,38 @@ public class Dashboard extends javax.swing.JPanel {
                     PendingHarvests.setText(String.valueOf(rs.getInt("count")));
                 }
             }
+
+            String tableQuery = "SELECT c.planted_date, f.full_name, cr.crop_name, fi.size_acres, c.status, h.quantity_kg " +
+                                "FROM cultivations c " +
+                                "JOIN farmers f ON c.farmer_id = f.farmer_id " +
+                                "JOIN crops cr ON c.crop_id = cr.crop_id " +
+                                "JOIN fields fi ON c.field_id = fi.field_id " +
+                                "LEFT JOIN harvests h ON c.cultivation_id = h.cultivation_id " +
+                                "ORDER BY c.planted_date DESC LIMIT 50";
+            
+            try (Statement stmt = conn.createStatement();
+                 ResultSet rs = stmt.executeQuery(tableQuery)) {
+                
+                javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) RecentCultivationActivitiesTable.getModel();
+                model.setRowCount(0);
+                
+                while (rs.next()) {
+                    String date = rs.getString("planted_date");
+                    String farmer = rs.getString("full_name");
+                    String crop = rs.getString("crop_name");
+                    String area = rs.getString("size_acres") + " Acres";
+                    String status = rs.getString("status");
+                    String yield = rs.getString("quantity_kg");
+                    
+                    if (yield == null) {
+                        yield = "Pending";
+                    } else {
+                        yield = yield + " Kg";
+                    }
+                    
+                    model.addRow(new Object[]{date, farmer, crop, area, status, yield});
+                }
+            }
             
         } catch (SQLException e) {
             System.err.println("Error loading dashboard data: " + e.getMessage());
