@@ -1,0 +1,171 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="agrosmart_seasonal_crop_yield" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="78de3685-4f60-40e3-9d3b-60bcfd27738b">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="AgroSmart"/>
+	<parameter name="StartDate" forPrompting="false" class="java.util.Date">
+		<defaultValueExpression><![CDATA[new java.util.Date(System.currentTimeMillis() - 30L * 24 * 60 * 60 * 1000)]]></defaultValueExpression>
+	</parameter>
+	<query language="SQL"><![CDATA[SELECT 
+    f.full_name AS FarmerName,
+    s.name AS Season,
+    c.crop_name AS Crop,
+    h.quantity_kg AS Individual_Weight,
+    h.quality_grade AS Grade,
+    h.total_payment AS Individual_Payout,
+    CAST(h.harvest_date AS DATE) AS HarvestDate
+FROM harvests h
+JOIN cultivations cul ON h.cultivation_id = cul.cultivation_id
+JOIN farmers f ON cul.farmer_id = f.farmer_id
+JOIN crops c ON cul.crop_id = c.crop_id
+JOIN seasons s ON cul.season_id = s.season_id
+WHERE h.harvest_date >= DATE_SUB(NOW(), INTERVAL 1 YEAR)
+ORDER BY f.full_name ASC, s.name ASC, h.harvest_date DESC;]]></query>
+	<field name="FarmerName" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="full_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="FarmerName"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="farmers"/>
+	</field>
+	<field name="Season" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="name"/>
+		<property name="com.jaspersoft.studio.field.label" value="Season"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="seasons"/>
+	</field>
+	<field name="Crop" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="crop_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="Crop"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="crops"/>
+	</field>
+	<field name="Individual_Weight" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="quantity_kg"/>
+		<property name="com.jaspersoft.studio.field.label" value="Individual_Weight"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="harvests"/>
+	</field>
+	<field name="Grade" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="quality_grade"/>
+		<property name="com.jaspersoft.studio.field.label" value="Grade"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="harvests"/>
+	</field>
+	<field name="Individual_Payout" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_payment"/>
+		<property name="com.jaspersoft.studio.field.label" value="Individual_Payout"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="harvests"/>
+	</field>
+	<field name="HarvestDate" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="HarvestDate"/>
+		<property name="com.jaspersoft.studio.field.label" value="HarvestDate"/>
+	</field>
+	<group name="FarmerGroup">
+		<expression><![CDATA[$F{FarmerName}]]></expression>
+		<groupHeader>
+			<band height="61">
+				<element kind="textField" uuid="1baa295e-6d23-4582-956b-1396f94c27e1" x="90" y="0" width="230" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
+					<expression><![CDATA[$F{FarmerName}]]></expression>
+				</element>
+				<element kind="staticText" uuid="7449aea2-1ce2-49c5-b45a-ec32ec072a1e" x="10" y="0" width="80" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
+					<text><![CDATA[Farmer:]]></text>
+				</element>
+				<element kind="staticText" uuid="0e848f6f-eb0e-40ec-8ac3-5d9bd9bcd2bd" x="20" y="37" width="100" height="24" fontName="Microsoft Sans Serif" fontSize="16.0" hTextAlign="Center">
+					<text><![CDATA[Season]]></text>
+				</element>
+				<element kind="staticText" uuid="2600fbd3-1469-4853-ad1f-17f40b19c0b0" x="130" y="37" width="100" height="24" fontName="Microsoft Sans Serif" fontSize="16.0" hTextAlign="Center">
+					<text><![CDATA[Crop]]></text>
+				</element>
+				<element kind="staticText" uuid="56e80eb1-f5b4-4e29-a5e7-5c63205db1c5" x="232" y="37" width="100" height="24" fontName="Microsoft Sans Serif" fontSize="16.0" hTextAlign="Center">
+					<text><![CDATA[Weight]]></text>
+				</element>
+				<element kind="staticText" uuid="519ab545-c4dc-4cda-b7ef-4fd62bc8be23" x="342" y="37" width="60" height="24" fontName="Microsoft Sans Serif" fontSize="16.0" hTextAlign="Center">
+					<text><![CDATA[Grade]]></text>
+				</element>
+				<element kind="staticText" uuid="3492df35-a1c8-44a6-8ee8-5d70b7d51288" x="420" y="37" width="120" height="24" fontName="Microsoft Sans Serif" fontSize="16.0" hTextAlign="Center">
+					<text><![CDATA[Payout (LKR)]]></text>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="50"/>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title splitType="Stretch"/>
+	<pageHeader height="150" splitType="Stretch">
+		<element kind="staticText" uuid="a21d25c9-e594-4382-ad49-a6159798cc68" x="10" y="80" width="250" height="20" forecolor="#030000" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Left">
+			<text><![CDATA[Colombo 01, Sri Lanka]]></text>
+		</element>
+		<element kind="staticText" uuid="3cd1ab7e-e9ec-4868-9c7a-25742dfa6980" x="5" y="40" width="250" height="20" forecolor="#030000" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Left">
+			<text><![CDATA[AgroSmart Agricultures (Pvt) Ltd.]]></text>
+		</element>
+		<element kind="staticText" uuid="6232a420-1d62-4775-b5a9-a50b36b03d54" x="10" y="60" width="250" height="20" forecolor="#030000" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Left">
+			<text><![CDATA[World Trade Center,]]></text>
+		</element>
+		<element kind="textField" uuid="64d5ad37-7efe-437e-a741-5ccbd0b68b9d" x="9" y="110" width="270" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
+			<expression><![CDATA["From: " + 
+java.time.LocalDate.now()
+    .minusYears(1)
+    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+]]></expression>
+		</element>
+		<element kind="staticText" uuid="7cdfe3b5-c97a-45c6-8c8e-a8dcc7911171" x="420" y="40" width="130" height="20" forecolor="#030000" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Left">
+			<text><![CDATA[Tele: 0719900098]]></text>
+		</element>
+		<element kind="textField" uuid="295b3f11-7c03-4a3a-908c-4e460d037570" x="334" y="110" width="210" height="30" fontName="Microsoft Sans Serif" fontSize="18.0" hTextAlign="Right">
+			<expression><![CDATA["To: " + 
+new SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date())]]></expression>
+		</element>
+		<element kind="staticText" uuid="e98d5c93-d169-4265-876a-4dd98c214121" x="-20" y="0" width="595" height="30" forecolor="#030000" fontName="Microsoft Sans Serif" fontSize="18.0" hTextAlign="Center">
+			<text><![CDATA[Farmer Quality & Performance]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="4" splitType="Stretch">
+		<element kind="staticText" uuid="6b9a7e2b-6e1d-47c0-b764-8b901cbf10ca" x="52" y="0" width="100" height="4" fontName="Microsoft Sans Serif">
+			<text><![CDATA[Season]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="43df2bac-8baf-4efe-87ef-fc08b31faa49"/>
+		</element>
+		<element kind="staticText" uuid="ebdfd0c8-2fc3-4068-a8c3-74ee946af689" x="142" y="0" width="100" height="4" fontName="Microsoft Sans Serif">
+			<text><![CDATA[Crop]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="46cd61e9-8f10-41e6-93b6-f43d93919611"/>
+		</element>
+		<element kind="staticText" uuid="96fa63a9-e525-419a-9d84-a3ccac9ce5e7" x="255" y="0" width="100" height="4" fontName="Microsoft Sans Serif">
+			<text><![CDATA[Individual_Weight]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1e3e75f5-72a5-4d12-840a-95737bb5bfa4"/>
+		</element>
+		<element kind="staticText" uuid="86019d84-b4f9-4c3d-8d5b-5b9a134b85b5" x="342" y="0" width="100" height="4" fontName="Microsoft Sans Serif">
+			<text><![CDATA[Grade]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="402df192-5a2a-4b4f-b6eb-15ad2995a002"/>
+		</element>
+		<element kind="staticText" uuid="f1611d16-3f30-4459-b80c-bbf4bca89b6b" x="409" y="0" width="100" height="4" fontName="Microsoft Sans Serif">
+			<text><![CDATA[Individual_Payout]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="569fb36d-e258-4750-8262-9e438cd6baa6"/>
+		</element>
+		<element kind="staticText" uuid="d58897be-a715-4140-94db-485bb59d5607" x="510" y="0" width="100" height="4" fontName="Microsoft Sans Serif">
+			<text><![CDATA[HarvestDate]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e933e27c-8839-406c-9e73-d2a14e440db2"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="31" splitType="Stretch">
+			<element kind="textField" uuid="b2cc6d11-2ddb-4127-8bdf-477a458d017c" x="20" y="11" width="100" height="20" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Center">
+				<expression><![CDATA[$F{Season}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="43df2bac-8baf-4efe-87ef-fc08b31faa49"/>
+			</element>
+			<element kind="textField" uuid="34154659-8fac-4f9a-8049-df850372efe0" x="130" y="11" width="100" height="20" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Center">
+				<expression><![CDATA[$F{Crop}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="46cd61e9-8f10-41e6-93b6-f43d93919611"/>
+			</element>
+			<element kind="textField" uuid="416b75d2-eed8-4743-8da3-6da45fbd8fd2" x="232" y="11" width="100" height="20" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Center">
+				<expression><![CDATA[$F{Individual_Weight}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1e3e75f5-72a5-4d12-840a-95737bb5bfa4"/>
+			</element>
+			<element kind="textField" uuid="9938d98a-7dc7-4256-98c7-804aa1b9e778" x="342" y="11" width="60" height="20" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Center">
+				<expression><![CDATA[$F{Grade}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="402df192-5a2a-4b4f-b6eb-15ad2995a002"/>
+			</element>
+			<element kind="textField" uuid="c23fb204-0ccf-4b2b-aa1c-6174c041c538" x="432" y="11" width="100" height="20" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Center">
+				<expression><![CDATA[$F{Individual_Payout}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="569fb36d-e258-4750-8262-9e438cd6baa6"/>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="65" splitType="Stretch"/>
+	<summary height="297" splitType="Stretch"/>
+</jasperReport>

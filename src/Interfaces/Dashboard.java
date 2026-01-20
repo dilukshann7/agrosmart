@@ -83,12 +83,12 @@ public class Dashboard extends javax.swing.JPanel {
         jSeparator4 = new javax.swing.JSeparator();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
-        GenerateSeasonalCropProductivityReport = new javax.swing.JButton();
+        GenerateSeasonalCropProductivityReportMonth = new javax.swing.JButton();
         GenerateFarmersDetailsReport = new javax.swing.JButton();
         jLabel10 = new javax.swing.JLabel();
         GenerateCropHealthLogsReport = new javax.swing.JButton();
         jLabel11 = new javax.swing.JLabel();
-        GenerateSeasonalCropProductivityReport1 = new javax.swing.JButton();
+        GenerateSeasonalCropProductivityReportYear = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -342,15 +342,15 @@ public class Dashboard extends javax.swing.JPanel {
         jLabel9.setForeground(new java.awt.Color(0, 0, 0));
         jLabel9.setText("Seasonal Crop Productivity ");
 
-        GenerateSeasonalCropProductivityReport.setBackground(new java.awt.Color(58, 90, 64));
-        GenerateSeasonalCropProductivityReport.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
-        GenerateSeasonalCropProductivityReport.setForeground(new java.awt.Color(255, 255, 255));
-        GenerateSeasonalCropProductivityReport.setText("Last Month");
-        GenerateSeasonalCropProductivityReport.setBorder(null);
-        GenerateSeasonalCropProductivityReport.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        GenerateSeasonalCropProductivityReport.addActionListener(new java.awt.event.ActionListener() {
+        GenerateSeasonalCropProductivityReportMonth.setBackground(new java.awt.Color(58, 90, 64));
+        GenerateSeasonalCropProductivityReportMonth.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
+        GenerateSeasonalCropProductivityReportMonth.setForeground(new java.awt.Color(255, 255, 255));
+        GenerateSeasonalCropProductivityReportMonth.setText("Last Month");
+        GenerateSeasonalCropProductivityReportMonth.setBorder(null);
+        GenerateSeasonalCropProductivityReportMonth.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        GenerateSeasonalCropProductivityReportMonth.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                GenerateSeasonalCropProductivityReportActionPerformed(evt);
+                GenerateSeasonalCropProductivityReportMonthActionPerformed(evt);
             }
         });
 
@@ -369,7 +369,7 @@ public class Dashboard extends javax.swing.JPanel {
         jLabel10.setBackground(new java.awt.Color(0, 0, 0));
         jLabel10.setFont(new java.awt.Font("Geist ExtraBold", 1, 18)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel10.setText("Farmers Details");
+        jLabel10.setText("Farmer Quality & Performance");
 
         GenerateCropHealthLogsReport.setBackground(new java.awt.Color(58, 90, 64));
         GenerateCropHealthLogsReport.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
@@ -388,15 +388,15 @@ public class Dashboard extends javax.swing.JPanel {
         jLabel11.setForeground(new java.awt.Color(0, 0, 0));
         jLabel11.setText("Crop Health Logs");
 
-        GenerateSeasonalCropProductivityReport1.setBackground(new java.awt.Color(58, 90, 64));
-        GenerateSeasonalCropProductivityReport1.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
-        GenerateSeasonalCropProductivityReport1.setForeground(new java.awt.Color(255, 255, 255));
-        GenerateSeasonalCropProductivityReport1.setText("Last Year");
-        GenerateSeasonalCropProductivityReport1.setBorder(null);
-        GenerateSeasonalCropProductivityReport1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        GenerateSeasonalCropProductivityReport1.addActionListener(new java.awt.event.ActionListener() {
+        GenerateSeasonalCropProductivityReportYear.setBackground(new java.awt.Color(58, 90, 64));
+        GenerateSeasonalCropProductivityReportYear.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
+        GenerateSeasonalCropProductivityReportYear.setForeground(new java.awt.Color(255, 255, 255));
+        GenerateSeasonalCropProductivityReportYear.setText("Last Year");
+        GenerateSeasonalCropProductivityReportYear.setBorder(null);
+        GenerateSeasonalCropProductivityReportYear.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        GenerateSeasonalCropProductivityReportYear.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                GenerateSeasonalCropProductivityReport1ActionPerformed(evt);
+                GenerateSeasonalCropProductivityReportYearActionPerformed(evt);
             }
         });
 
@@ -420,13 +420,13 @@ public class Dashboard extends javax.swing.JPanel {
                             .addGroup(jPanel7Layout.createSequentialGroup()
                                 .addGap(6, 6, 6)
                                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel10)
-                                    .addComponent(jLabel9))
+                                    .addComponent(jLabel9)
+                                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 299, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(0, 0, Short.MAX_VALUE))
                             .addGroup(jPanel7Layout.createSequentialGroup()
-                                .addComponent(GenerateSeasonalCropProductivityReport, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(GenerateSeasonalCropProductivityReportMonth, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(GenerateSeasonalCropProductivityReport1, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(GenerateSeasonalCropProductivityReportYear, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel7Layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -448,8 +448,8 @@ public class Dashboard extends javax.swing.JPanel {
                 .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(GenerateSeasonalCropProductivityReport, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(GenerateSeasonalCropProductivityReport1, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(GenerateSeasonalCropProductivityReportMonth, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(GenerateSeasonalCropProductivityReportYear, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jLabel10)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -518,8 +518,8 @@ public class Dashboard extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void GenerateSeasonalCropProductivityReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateSeasonalCropProductivityReportActionPerformed
-        String reportPath = "jasperreports/agrosmart_seasonal_crop_yield.jrxml";
+    private void GenerateSeasonalCropProductivityReportMonthActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateSeasonalCropProductivityReportMonthActionPerformed
+        String reportPath = "jasperreports/agrosmart_seasonal_crop_yield_month.jrxml";
         try {
             JasperReport jasperReport = JasperCompileManager.compileReport(reportPath);
 
@@ -531,19 +531,40 @@ public class Dashboard extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(this, "Error generating report: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
 
-    }//GEN-LAST:event_GenerateSeasonalCropProductivityReportActionPerformed
+    }//GEN-LAST:event_GenerateSeasonalCropProductivityReportMonthActionPerformed
 
     private void GenerateFarmersDetailsReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateFarmersDetailsReportActionPerformed
-        // TODO add your handling code here:
+        String reportPath = "jasperreports/farmer_quality_performance_year.jrxml";
+        try {
+            JasperReport jasperReport = JasperCompileManager.compileReport(reportPath);
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, null, Database.Connection.getConnection());
+
+            JasperViewer.viewReport(jasperPrint, false);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Error generating report: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_GenerateFarmersDetailsReportActionPerformed
 
     private void GenerateCropHealthLogsReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateCropHealthLogsReportActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_GenerateCropHealthLogsReportActionPerformed
 
-    private void GenerateSeasonalCropProductivityReport1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateSeasonalCropProductivityReport1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_GenerateSeasonalCropProductivityReport1ActionPerformed
+    private void GenerateSeasonalCropProductivityReportYearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateSeasonalCropProductivityReportYearActionPerformed
+        String reportPath = "jasperreports/agrosmart_seasonal_crop_yield_year.jrxml";
+        try {
+            JasperReport jasperReport = JasperCompileManager.compileReport(reportPath);
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, null, Database.Connection.getConnection());
+
+            JasperViewer.viewReport(jasperPrint, false);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Error generating report: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+
+    }//GEN-LAST:event_GenerateSeasonalCropProductivityReportYearActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -551,8 +572,8 @@ public class Dashboard extends javax.swing.JPanel {
     private javax.swing.JLabel CurrentSeason;
     private javax.swing.JButton GenerateCropHealthLogsReport;
     private javax.swing.JButton GenerateFarmersDetailsReport;
-    private javax.swing.JButton GenerateSeasonalCropProductivityReport;
-    private javax.swing.JButton GenerateSeasonalCropProductivityReport1;
+    private javax.swing.JButton GenerateSeasonalCropProductivityReportMonth;
+    private javax.swing.JButton GenerateSeasonalCropProductivityReportYear;
     private javax.swing.JLabel PendingHarvests;
     private javax.swing.JTable RecentCultivationActivitiesTable;
     private javax.swing.JLabel jLabel1;

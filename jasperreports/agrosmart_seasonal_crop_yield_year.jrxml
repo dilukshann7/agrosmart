@@ -57,23 +57,23 @@ ORDER BY s.name ASC, c.crop_name ASC]]></query>
 		<expression><![CDATA[$F{Season}]]></expression>
 		<groupHeader>
 			<band height="41">
-				<element kind="staticText" uuid="056ed16f-7306-4426-b050-1f155d506793" x="20" y="1" width="80" height="30" fontName="Geist" fontSize="18.0">
+				<element kind="staticText" uuid="056ed16f-7306-4426-b050-1f155d506793" x="20" y="1" width="80" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
 					<text><![CDATA[Season:]]></text>
 				</element>
-				<element kind="textField" uuid="b8d21737-1793-4ddd-9794-ec3f1330a38c" x="100" y="1" width="120" height="30" fontName="Geist" fontSize="18.0">
+				<element kind="textField" uuid="b8d21737-1793-4ddd-9794-ec3f1330a38c" x="100" y="1" width="120" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
 					<expression><![CDATA[$F{Season}]]></expression>
 				</element>
 			</band>
 		</groupHeader>
 		<groupFooter>
 			<band height="50">
-				<element kind="staticText" uuid="eeb490f3-ecc4-4d35-af6c-83cc58309bc7" x="271" y="0" width="180" height="30" fontName="Geist" fontSize="18.0">
+				<element kind="staticText" uuid="eeb490f3-ecc4-4d35-af6c-83cc58309bc7" x="271" y="0" width="180" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
 					<text><![CDATA[Total Season Yield:]]></text>
 				</element>
-				<element kind="textField" uuid="14895f3a-8720-4b87-adb1-bf01c817232b" x="451" y="0" width="68" height="30" fontName="Geist" fontSize="18.0">
+				<element kind="textField" uuid="14895f3a-8720-4b87-adb1-bf01c817232b" x="451" y="0" width="68" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
 					<expression><![CDATA[$V{SumSeasonWeight}]]></expression>
 				</element>
-				<element kind="staticText" uuid="b56416ec-bc9e-4805-afb4-54a1dc5d81cc" x="521" y="0" width="40" height="30" fontName="Geist" fontSize="18.0">
+				<element kind="staticText" uuid="b56416ec-bc9e-4805-afb4-54a1dc5d81cc" x="521" y="0" width="40" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
 					<text><![CDATA[Kg]]></text>
 				</element>
 			</band>
@@ -83,38 +83,38 @@ ORDER BY s.name ASC, c.crop_name ASC]]></query>
 		<expression><![CDATA[$F{Crop}]]></expression>
 		<groupHeader>
 			<band height="76">
-				<element kind="staticText" uuid="026968b2-1900-4166-b69b-f7f071c5918a" x="40" y="0" width="60" height="30" fontName="Geist" fontSize="18.0">
+				<element kind="staticText" uuid="026968b2-1900-4166-b69b-f7f071c5918a" x="40" y="0" width="60" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
 					<text><![CDATA[Crop:]]></text>
 				</element>
-				<element kind="textField" uuid="c982bbed-55ca-47f5-888f-a5c7dc5c393f" x="100" y="0" width="120" height="30" fontName="Geist" fontSize="18.0">
+				<element kind="textField" uuid="c982bbed-55ca-47f5-888f-a5c7dc5c393f" x="100" y="0" width="120" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
 					<expression><![CDATA[$F{Crop}]]></expression>
 				</element>
-				<element kind="staticText" uuid="2bc9cb85-2cf5-4be0-af04-655fab52d6e6" x="20" y="45" width="120" height="30" fontName="Geist" fontSize="16.0">
+				<element kind="staticText" uuid="2bc9cb85-2cf5-4be0-af04-655fab52d6e6" x="20" y="45" width="120" height="30" fontName="Microsoft Sans Serif" fontSize="16.0">
 					<text><![CDATA[Weight (Kg)]]></text>
 				</element>
-				<element kind="staticText" uuid="ae2cfde7-8920-446e-bd29-0a8a1875b5d6" x="160" y="45" width="54" height="30" fontName="Geist" fontSize="16.0">
+				<element kind="staticText" uuid="ae2cfde7-8920-446e-bd29-0a8a1875b5d6" x="160" y="45" width="54" height="30" fontName="Microsoft Sans Serif" fontSize="16.0">
 					<text><![CDATA[Grade]]></text>
 				</element>
 				<element kind="line" uuid="f1453c79-fbe1-4aee-92c7-0f52298b68ec" x="0" y="30" width="549" height="1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</element>
-				<element kind="staticText" uuid="d7255e99-bb53-42a4-a85c-818f693bef96" x="270" y="45" width="130" height="30" fontName="Geist" fontSize="16.0">
+				<element kind="staticText" uuid="d7255e99-bb53-42a4-a85c-818f693bef96" x="270" y="45" width="130" height="30" fontName="Microsoft Sans Serif" fontSize="16.0">
 					<text><![CDATA[Harvest Date]]></text>
 				</element>
-				<element kind="staticText" uuid="5ac31fee-0127-4c33-b8d0-49290e9ec2a5" x="430" y="45" width="130" height="30" fontName="Geist" fontSize="16.0">
+				<element kind="staticText" uuid="5ac31fee-0127-4c33-b8d0-49290e9ec2a5" x="430" y="45" width="130" height="30" fontName="Microsoft Sans Serif" fontSize="16.0">
 					<text><![CDATA[Payout (LKR)]]></text>
 				</element>
 			</band>
 		</groupHeader>
 		<groupFooter>
 			<band height="42">
-				<element kind="textField" uuid="009fb546-4e02-463d-8539-2688ceef242a" x="451" y="10" width="68" height="30" fontName="Geist" fontSize="18.0">
+				<element kind="textField" uuid="009fb546-4e02-463d-8539-2688ceef242a" x="451" y="10" width="68" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
 					<expression><![CDATA[$V{SumCropWeight}]]></expression>
 				</element>
-				<element kind="staticText" uuid="b0fcf873-1b80-4fb1-80cd-87470da6f217" x="271" y="10" width="180" height="30" fontName="Geist" fontSize="18.0">
+				<element kind="staticText" uuid="b0fcf873-1b80-4fb1-80cd-87470da6f217" x="271" y="10" width="180" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
 					<text><![CDATA[Total Crop Weight:]]></text>
 				</element>
-				<element kind="staticText" uuid="06757d73-9b09-4a1f-8c1f-b3d9cbc74bc5" x="521" y="10" width="40" height="30" fontName="Geist" fontSize="18.0">
+				<element kind="staticText" uuid="06757d73-9b09-4a1f-8c1f-b3d9cbc74bc5" x="521" y="10" width="40" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
 					<text><![CDATA[Kg]]></text>
 				</element>
 			</band>
@@ -123,49 +123,49 @@ ORDER BY s.name ASC, c.crop_name ASC]]></query>
 	<background splitType="Stretch"/>
 	<title splitType="Stretch"/>
 	<pageHeader height="150" splitType="Stretch">
-		<element kind="staticText" uuid="a21d25c9-e594-4382-ad49-a6159798cc68" x="10" y="80" width="250" height="20" forecolor="#030000" fontName="Geist" fontSize="14.0" hTextAlign="Left">
+		<element kind="staticText" uuid="a21d25c9-e594-4382-ad49-a6159798cc68" x="10" y="80" width="250" height="20" forecolor="#030000" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Left">
 			<text><![CDATA[Colombo 01, Sri Lanka]]></text>
 		</element>
-		<element kind="staticText" uuid="3cd1ab7e-e9ec-4868-9c7a-25742dfa6980" x="5" y="40" width="250" height="20" forecolor="#030000" fontName="Geist Black" fontSize="14.0" hTextAlign="Center">
+		<element kind="staticText" uuid="3cd1ab7e-e9ec-4868-9c7a-25742dfa6980" x="5" y="40" width="250" height="20" forecolor="#030000" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Center">
 			<text><![CDATA[AgroSmart Agricultures (Pvt) Ltd.]]></text>
 		</element>
-		<element kind="staticText" uuid="6232a420-1d62-4775-b5a9-a50b36b03d54" x="10" y="60" width="250" height="20" forecolor="#030000" fontName="Geist" fontSize="14.0" hTextAlign="Left">
+		<element kind="staticText" uuid="6232a420-1d62-4775-b5a9-a50b36b03d54" x="10" y="60" width="250" height="20" forecolor="#030000" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Left">
 			<text><![CDATA[World Trade Center,]]></text>
 		</element>
-		<element kind="textField" uuid="64d5ad37-7efe-437e-a741-5ccbd0b68b9d" x="9" y="110" width="270" height="30" fontName="Geist SemiBold" fontSize="18.0">
+		<element kind="textField" uuid="64d5ad37-7efe-437e-a741-5ccbd0b68b9d" x="9" y="110" width="270" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
 			<expression><![CDATA["From: " + 
 java.time.LocalDate.now()
     .minusYears(1)
     .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))
 ]]></expression>
 		</element>
-		<element kind="staticText" uuid="7cdfe3b5-c97a-45c6-8c8e-a8dcc7911171" x="420" y="40" width="130" height="20" forecolor="#030000" fontName="Geist" fontSize="14.0" hTextAlign="Left">
+		<element kind="staticText" uuid="7cdfe3b5-c97a-45c6-8c8e-a8dcc7911171" x="420" y="40" width="130" height="20" forecolor="#030000" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Left">
 			<text><![CDATA[Tele: 0719900098]]></text>
 		</element>
-		<element kind="textField" uuid="295b3f11-7c03-4a3a-908c-4e460d037570" x="334" y="110" width="210" height="30" fontName="Geist SemiBold" fontSize="18.0" hTextAlign="Right">
+		<element kind="textField" uuid="295b3f11-7c03-4a3a-908c-4e460d037570" x="334" y="110" width="210" height="30" fontName="Microsoft Sans Serif" fontSize="18.0" hTextAlign="Right">
 			<expression><![CDATA["To: " + 
 new SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date())]]></expression>
 		</element>
-		<element kind="staticText" uuid="e98d5c93-d169-4265-876a-4dd98c214121" x="-20" y="0" width="595" height="30" forecolor="#030000" fontName="Geist" fontSize="18.0" hTextAlign="Center">
+		<element kind="staticText" uuid="e98d5c93-d169-4265-876a-4dd98c214121" x="-20" y="0" width="595" height="30" forecolor="#030000" fontName="Microsoft Sans Serif" fontSize="18.0" hTextAlign="Center">
 			<text><![CDATA[Seasonal Crop Productivity & Payout Analysis]]></text>
 		</element>
 	</pageHeader>
 	<columnHeader height="11" splitType="Stretch"/>
 	<detail>
 		<band height="33" splitType="Stretch">
-			<element kind="textField" uuid="31931977-38c6-42dc-bc60-bfc984d7b3d2" x="50" y="0" width="160" height="30" fontName="Geist" fontSize="14.0">
+			<element kind="textField" uuid="31931977-38c6-42dc-bc60-bfc984d7b3d2" x="50" y="0" width="160" height="30" fontName="Microsoft Sans Serif" fontSize="14.0">
 				<expression><![CDATA[$F{Individual_Weight}]]></expression>
 				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9de7ca66-9163-41d8-8e2b-182df6f9d50a"/>
 			</element>
-			<element kind="textField" uuid="aebbc21b-45ee-49fd-8659-3bbf71c5d931" x="180" y="0" width="100" height="30" fontName="Geist" fontSize="14.0">
+			<element kind="textField" uuid="aebbc21b-45ee-49fd-8659-3bbf71c5d931" x="180" y="0" width="100" height="30" fontName="Microsoft Sans Serif" fontSize="14.0">
 				<expression><![CDATA[$F{Grade}]]></expression>
 				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0785dd42-a436-437d-8b99-92fdb46e9a32"/>
 			</element>
-			<element kind="textField" uuid="f39d3849-c949-45df-a985-eee528b5db50" x="260" y="0" width="130" height="30" fontName="Geist" fontSize="14.0" hTextAlign="Center">
+			<element kind="textField" uuid="f39d3849-c949-45df-a985-eee528b5db50" x="260" y="0" width="130" height="30" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Center">
 				<expression><![CDATA[$F{HarvestDate}]]></expression>
 				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f2ee5cb6-0bfd-4610-87dd-b52418a625d8"/>
 			</element>
-			<element kind="textField" uuid="243945c9-59b0-43ec-9f54-ad27e7c102ad" x="410" y="1" width="150" height="30" fontName="Geist" fontSize="14.0" hTextAlign="Center">
+			<element kind="textField" uuid="243945c9-59b0-43ec-9f54-ad27e7c102ad" x="410" y="1" width="150" height="30" fontName="Microsoft Sans Serif" fontSize="14.0" hTextAlign="Center">
 				<expression><![CDATA[$F{Individual_Payout}]]></expression>
 				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="96ba15e8-e275-4d95-b191-d493852f3774"/>
 			</element>
@@ -174,7 +174,7 @@ new SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date())]]></expression>
 	<columnFooter height="45" splitType="Stretch"/>
 	<pageFooter height="10" splitType="Stretch"/>
 	<summary height="297" splitType="Stretch">
-		<element kind="staticText" uuid="1cbaecb7-9770-4f1b-9608-b92f9b9631cc" x="180" y="0" width="200" height="30" fontName="Geist" fontSize="18.0">
+		<element kind="staticText" uuid="1cbaecb7-9770-4f1b-9608-b92f9b9631cc" x="180" y="0" width="200" height="30" fontName="Microsoft Sans Serif" fontSize="18.0">
 			<text><![CDATA[Total Yield (KG) Chart]]></text>
 		</element>
 		<element kind="chart" chartType="bar" uuid="921a7491-7a1e-4687-9822-bf561ca5934f" x="0" y="30" width="550" height="267" evaluationTime="Report">
