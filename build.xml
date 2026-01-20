@@ -70,4 +70,113 @@
     nbproject/build-impl.xml file. 
 
     -->
+    
+    <!-- Custom target to create a fat JAR with all dependencies and fonts -->
+    <target name="package-for-dist" depends="jar">
+        <echo message="Creating fat JAR with all dependencies and fonts..."/>
+        
+        <!-- Create a temporary directory for unpacking JARs -->
+        <delete dir="${build.dir}/temp-unpack"/>
+        <mkdir dir="${build.dir}/temp-unpack"/>
+        
+        <!-- Unpack all dependency JARs -->
+        <unzip dest="${build.dir}/temp-unpack">
+            <fileset dir="dependencies">
+                <include name="**/*.jar"/>
+            </fileset>
+        </unzip>
+        
+        <!-- Create the fat JAR -->
+        <jar destfile="${dist.dir}/agrosmart-standalone.jar" filesetmanifest="mergewithoutmain">
+            <!-- Include compiled classes -->
+            <fileset dir="${build.classes.dir}"/>
+            
+            <!-- Include unpacked dependencies -->
+            <fileset dir="${build.dir}/temp-unpack">
+                <exclude name="META-INF/*.SF"/>
+                <exclude name="META-INF/*.DSA"/>
+                <exclude name="META-INF/*.RSA"/>
+            </fileset>
+            
+            <!-- Include font files -->
+            <fileset dir="dependencies">
+                <include name="fonts/**/*.ttf"/>
+                <include name="fonts/**/*.otf"/>
+            </fileset>
+            
+            <!-- Set the main class in manifest -->
+            <manifest>
+                <attribute name="Main-Class" value="AgroSmart"/>
+                <attribute name="Class-Path" value="."/>
+            </manifest>
+        </jar>
+        
+        <!-- Clean up temporary directory -->
+        <delete dir="${build.dir}/temp-unpack"/>
+        
+        <echo message="Fat JAR created at: ${dist.dir}/agrosmart-standalone.jar"/>
+        <echo message="You can run it with: java -jar ${dist.dir}/agrosmart-standalone.jar"/>
+    </target>
+    
+    <!-- Create Windows .exe installer using jpackage -->
+    <target name="create-exe" depends="package-for-dist">
+        <echo message="Creating Windows executable using jpackage..."/>
+        <echo message="This will create an installer and/or executable in ${dist.dir}/jpackage"/>
+        
+        <delete dir="${dist.dir}/jpackage"/>
+        <mkdir dir="${dist.dir}/jpackage"/>
+        
+        <exec executable="${java.home}/bin/jpackage" failonerror="true">
+            <arg value="--input"/>
+            <arg value="${dist.dir}"/>
+            <arg value="--name"/>
+            <arg value="AgroSmart"/>
+            <arg value="--main-jar"/>
+            <arg value="agrosmart-standalone.jar"/>
+            <arg value="--main-class"/>
+            <arg value="AgroSmart"/>
+            <arg value="--type"/>
+            <arg value="exe"/>
+            <arg value="--dest"/>
+            <arg value="${dist.dir}/jpackage"/>
+            <arg value="--win-console"/>
+            <arg value="--vendor"/>
+            <arg value="AgroSmart"/>
+            <arg value="--app-version"/>
+            <arg value="1.0"/>
+        </exec>
+        
+        <echo message="Windows installer created in: ${dist.dir}/jpackage"/>
+    </target>
+    
+    <!-- Create portable Windows .exe (no installer needed) -->
+    <target name="create-portable-exe" depends="package-for-dist">
+        <echo message="Creating portable Windows executable using jpackage..."/>
+        
+        <delete dir="${dist.dir}/portable"/>
+        <mkdir dir="${dist.dir}/portable"/>
+        
+        <exec executable="${java.home}/bin/jpackage" failonerror="true">
+            <arg value="--input"/>
+            <arg value="${dist.dir}"/>
+            <arg value="--name"/>
+            <arg value="AgroSmart"/>
+            <arg value="--main-jar"/>
+            <arg value="agrosmart-standalone.jar"/>
+            <arg value="--main-class"/>
+            <arg value="AgroSmart"/>
+            <arg value="--type"/>
+            <arg value="app-image"/>
+            <arg value="--dest"/>
+            <arg value="${dist.dir}/portable"/>
+            <arg value="--vendor"/>
+            <arg value="AgroSmart"/>
+            <arg value="--app-version"/>
+            <arg value="1.0"/>
+        </exec>
+        
+        <echo message="Portable application created in: ${dist.dir}/portable/AgroSmart"/>
+        <echo message="Run ${dist.dir}/portable/AgroSmart/AgroSmart.exe"/>
+    </target>
+    
 </project>

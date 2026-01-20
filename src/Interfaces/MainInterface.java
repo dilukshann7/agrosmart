@@ -6,8 +6,14 @@ public class MainInterface extends javax.swing.JFrame {
 
     public MainInterface() {
         initComponents();
+        setIconImage();
         setupActionListeners();
         showDashboard();
+    }
+    
+    private void setIconImage() {
+        java.net.URL iconURL = getClass().getResource("/Resources/icon.png");
+        setIconImage(new javax.swing.ImageIcon(iconURL).getImage());
     }
     
     private void setupActionListeners() {

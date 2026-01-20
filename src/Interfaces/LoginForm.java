@@ -8,7 +8,12 @@ public class LoginForm extends javax.swing.JFrame {
 
     public LoginForm() {
         initComponents();
-
+        setIconImage();
+    }
+    
+    private void setIconImage() {
+        java.net.URL iconURL = getClass().getResource("/Resources/icon.png");
+        setIconImage(new javax.swing.ImageIcon(iconURL).getImage());
     }
 
     @SuppressWarnings("unchecked")
