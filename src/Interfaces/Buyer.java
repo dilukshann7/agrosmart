@@ -1,10 +1,34 @@
 package Interfaces;
 
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 public class Buyer extends javax.swing.JFrame {
     
-    public Buyer() {
+    private int userId;
+    private List<Integer> availableHarvestIds = new ArrayList<>();
+    private List<Integer> cartHarvestIds = new ArrayList<>();
+    private List<Double> cartUnitPrices = new ArrayList<>();
+    
+    public Buyer(int userId) {
+        this.userId = userId;
         initComponents();
         styleTable();
+        loadAvailableProducts();
+        setupListeners();
+    }
+    
+    private void setupListeners() {
+        LogOutButton.addActionListener(evt -> {
+            int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to logout?", "Logout", JOptionPane.YES_NO_OPTION);
+            if (confirm == JOptionPane.YES_OPTION) {
+                new LoginForm().setVisible(true);
+                this.dispose();
+            }
+        });
     }
     
     private void styleTable() {
@@ -29,6 +53,68 @@ public class Buyer extends javax.swing.JFrame {
         CartTable.setSelectionForeground(new java.awt.Color(0, 0, 0));
         CartTable.setShowGrid(true);
         CartTable.setGridColor(new java.awt.Color(218, 215, 205));
+        
+        CartTable.getModel().addTableModelListener(e -> updateCartTotal());
+    }
+    
+    private void loadAvailableProducts() {
+        DefaultTableModel model = (DefaultTableModel) ProductsAvailableToBuyTable.getModel();
+        model.setRowCount(0);
+        availableHarvestIds.clear();
+        
+        String query = """
+            SELECT 
+                h.harvest_id,
+                c.crop_name,
+                h.quality_grade,
+                (h.quantity_kg - IFNULL((SELECT SUM(sold_quantity_kg) FROM order_items WHERE harvest_id = h.harvest_id), 0)) as remaining_stock,
+                c.standard_unit_price
+            FROM harvests h
+            JOIN cultivations cul ON h.cultivation_id = cul.cultivation_id
+            JOIN crops c ON cul.crop_id = c.crop_id
+            HAVING remaining_stock > 0
+        """;
+        
+        try (Connection conn = Database.Connection.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+            
+            while (rs.next()) {
+                int harvestId = rs.getInt("harvest_id");
+                String cropName = rs.getString("crop_name");
+                String grade = rs.getString("quality_grade");
+                double stock = rs.getDouble("remaining_stock");
+                double price = rs.getDouble("standard_unit_price");
+                
+                availableHarvestIds.add(harvestId);
+                model.addRow(new Object[]{cropName, grade, String.format("%.2f", stock), String.format("%.2f", price)});
+            }
+            
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Error loading products: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    private void updateCartTotal() {
+        DefaultTableModel model = (DefaultTableModel) CartTable.getModel();
+        double total = 0;
+        
+        for (int i = 0; i < model.getRowCount(); i++) {
+            try {
+                Object qtyObj = model.getValueAt(i, 2);
+                double qty = Double.parseDouble(qtyObj.toString());
+                
+                double unitPrice = cartUnitPrices.get(i);
+                double lineTotal = qty * unitPrice;
+                
+                model.setValueAt(String.format("%.2f", lineTotal), i, 3);
+                
+                total += lineTotal;
+            } catch (NumberFormatException e) {
+                
+            }
+        }
+        TotalPayment.setText(String.format("%.2f", total));
     }
 
     @SuppressWarnings("unchecked")
@@ -52,7 +138,7 @@ public class Buyer extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         ProductsAvailableToBuyTable = new javax.swing.JTable();
         jPanel5 = new javax.swing.JPanel();
-        AddSeason = new javax.swing.JButton();
+        ClearCart = new javax.swing.JButton();
         AddToCart = new javax.swing.JButton();
         CompletePurchase = new javax.swing.JButton();
 
@@ -83,17 +169,14 @@ public class Buyer extends javax.swing.JFrame {
 
         CartTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
                 "Crop", "Grade", "Quantity (Kg)", "Total Price (LKR)"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, true, true
+                false, false, true, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -173,25 +256,15 @@ public class Buyer extends javax.swing.JFrame {
 
         ProductsAvailableToBuyTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
                 "Crop Name", "Grade", "Stock (Kg)", "Unit Price (LKR)"
             }
         ) {
-            Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
-            };
             boolean[] canEdit = new boolean [] {
                 false, false, false, false
             };
-
-            public Class getColumnClass(int columnIndex) {
-                return types [columnIndex];
-            }
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
@@ -236,15 +309,15 @@ public class Buyer extends javax.swing.JFrame {
 
         jPanel5.setBackground(new java.awt.Color(163, 177, 138));
 
-        AddSeason.setBackground(new java.awt.Color(218, 215, 205));
-        AddSeason.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
-        AddSeason.setForeground(new java.awt.Color(204, 0, 0));
-        AddSeason.setText("Clear Cart");
-        AddSeason.setBorder(null);
-        AddSeason.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        AddSeason.addActionListener(new java.awt.event.ActionListener() {
+        ClearCart.setBackground(new java.awt.Color(218, 215, 205));
+        ClearCart.setFont(new java.awt.Font("Geist", 1, 18)); // NOI18N
+        ClearCart.setForeground(new java.awt.Color(204, 0, 0));
+        ClearCart.setText("Clear Cart");
+        ClearCart.setBorder(null);
+        ClearCart.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        ClearCart.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                AddSeasonActionPerformed(evt);
+                ClearCartActionPerformed(evt);
             }
         });
 
@@ -280,7 +353,7 @@ public class Buyer extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(AddToCart, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(AddSeason, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(ClearCart, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(CompletePurchase, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
@@ -292,7 +365,7 @@ public class Buyer extends javax.swing.JFrame {
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(AddToCart, javax.swing.GroupLayout.DEFAULT_SIZE, 47, Short.MAX_VALUE)
                     .addComponent(CompletePurchase, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(AddSeason, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(ClearCart, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -359,16 +432,128 @@ public class Buyer extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void AddSeasonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddSeasonActionPerformed
-        
-    }//GEN-LAST:event_AddSeasonActionPerformed
+    private void ClearCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClearCartActionPerformed
+        DefaultTableModel model = (DefaultTableModel) CartTable.getModel();
+        model.setRowCount(0);
+        cartHarvestIds.clear();
+        cartUnitPrices.clear();
+        TotalPayment.setText("");
+    }//GEN-LAST:event_ClearCartActionPerformed
 
     private void AddToCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddToCartActionPerformed
-        // TODO add your handling code here:
+        int selectedRow = ProductsAvailableToBuyTable.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select a product to add to cart.", "Info", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        
+        DefaultTableModel availModel = (DefaultTableModel) ProductsAvailableToBuyTable.getModel();
+        DefaultTableModel cartModel = (DefaultTableModel) CartTable.getModel();
+        
+        int harvestId = availableHarvestIds.get(selectedRow);
+        
+        if (cartHarvestIds.contains(harvestId)) {
+            JOptionPane.showMessageDialog(this, "Item is already in your cart.", "Info", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        
+        String cropName = availModel.getValueAt(selectedRow, 0).toString();
+        String grade = availModel.getValueAt(selectedRow, 1).toString();
+        double stock = Double.parseDouble(availModel.getValueAt(selectedRow, 2).toString());
+        double price = Double.parseDouble(availModel.getValueAt(selectedRow, 3).toString());
+        
+        String input = JOptionPane.showInputDialog(this, "Enter Quantity (Kg): (Max " + stock + ")");
+        if (input == null || input.isEmpty()) return;
+        
+        try {
+            double qty = Double.parseDouble(input);
+            if (qty <= 0) {
+                 JOptionPane.showMessageDialog(this, "Quantity must be positive.", "Error", JOptionPane.ERROR_MESSAGE);
+                 return;
+            }
+            if (qty > stock) {
+                JOptionPane.showMessageDialog(this, "Quantity cannot exceed available stock.", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            cartHarvestIds.add(harvestId);
+            cartUnitPrices.add(price);
+            cartModel.addRow(new Object[]{cropName, grade, qty, String.format("%.2f", qty * price)});
+            updateCartTotal();
+            
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Invalid quantity format.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_AddToCartActionPerformed
 
     private void CompletePurchaseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CompletePurchaseActionPerformed
-        // TODO add your handling code here:
+        DefaultTableModel cartModel = (DefaultTableModel) CartTable.getModel();
+        if (cartModel.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(this, "Cart is empty.", "Info", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        
+        double totalAmount = 0;
+        try {
+            String totalText = TotalPayment.getText();
+            if (!totalText.isEmpty()) totalAmount = Double.parseDouble(totalText);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Invalid total amount.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        try (Connection conn = Database.Connection.getConnection()) {
+            conn.setAutoCommit(false);
+            
+            try {
+                String orderSql = "INSERT INTO orders (buyer_user_id, total_amount, payment_status) VALUES (?, ?, 'PAID')";
+                int orderId = -1;
+                
+                try (PreparedStatement pstmt = conn.prepareStatement(orderSql, Statement.RETURN_GENERATED_KEYS)) {
+                    pstmt.setInt(1, userId);
+                    pstmt.setDouble(2, totalAmount);
+                    pstmt.executeUpdate();
+                    
+                    try (ResultSet rs = pstmt.getGeneratedKeys()) {
+                        if (rs.next()) orderId = rs.getInt(1);
+                    }
+                }
+                
+                if (orderId == -1) throw new SQLException("Failed to create order.");
+                
+                String itemSql = "INSERT INTO order_items (order_id, harvest_id, sold_quantity_kg, unit_price_at_sale, subtotal) VALUES (?, ?, ?, ?, ?)";
+                
+                try (PreparedStatement pstmt = conn.prepareStatement(itemSql)) {
+                    for (int i = 0; i < cartModel.getRowCount(); i++) {
+                        int harvestId = cartHarvestIds.get(i);
+                        double qty = Double.parseDouble(cartModel.getValueAt(i, 2).toString());
+                        double unitPrice = cartUnitPrices.get(i);
+                        double subtotal = qty * unitPrice;
+                        
+                        pstmt.setInt(1, orderId);
+                        pstmt.setInt(2, harvestId);
+                        pstmt.setDouble(3, qty);
+                        pstmt.setDouble(4, unitPrice);
+                        pstmt.setDouble(5, subtotal);
+                        pstmt.addBatch();
+                       
+                    }
+                    pstmt.executeBatch();
+                }
+                
+                conn.commit();
+                JOptionPane.showMessageDialog(this, "Purchase successful!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                ClearCartActionPerformed(evt);
+                loadAvailableProducts(); 
+                
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+            
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Purchase failed: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_CompletePurchaseActionPerformed
 
     private void TotalPaymentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TotalPaymentActionPerformed
@@ -376,9 +561,9 @@ public class Buyer extends javax.swing.JFrame {
     }//GEN-LAST:event_TotalPaymentActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton AddSeason;
     private javax.swing.JButton AddToCart;
     private javax.swing.JTable CartTable;
+    private javax.swing.JButton ClearCart;
     private javax.swing.JButton CompletePurchase;
     private javax.swing.JButton LogOutButton;
     private javax.swing.JTable ProductsAvailableToBuyTable;
