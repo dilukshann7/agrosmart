@@ -203,7 +203,14 @@ public class LoginForm extends javax.swing.JFrame {
             ResultSet rs = pstmt.executeQuery();
 
             if (rs.next()) {
-                new MainInterface().setVisible(true);
+                String role = rs.getString("role");
+                int userId = rs.getInt("user_id");
+                
+                if ("BUYER".equalsIgnoreCase(role)) {
+                    new Buyer(userId).setVisible(true);
+                } else {
+                    new MainInterface().setVisible(true);
+                }
                 this.dispose();
             } else {
                 javax.swing.JOptionPane.showMessageDialog(this, "Invalid username or password!", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
