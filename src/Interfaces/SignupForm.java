@@ -261,7 +261,7 @@ public class SignupForm extends javax.swing.JFrame {
 
             if (rowsAffected > 0) {
                 javax.swing.JOptionPane.showMessageDialog(this, "Signup successful! Welcome, " + name + "!", "Success", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-                new MainInterface().setVisible(true);
+                new LoginForm().setVisible(true);
                 this.dispose();
             } else {
                 javax.swing.JOptionPane.showMessageDialog(this, "Signup failed!", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
