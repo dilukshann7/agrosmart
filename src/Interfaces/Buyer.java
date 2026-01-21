@@ -54,7 +54,12 @@ public class Buyer extends javax.swing.JFrame {
         CartTable.setShowGrid(true);
         CartTable.setGridColor(new java.awt.Color(218, 215, 205));
         
-        CartTable.getModel().addTableModelListener(e -> updateCartTotal());
+        CartTable.getModel().addTableModelListener(e -> {
+            if (e.getType() == javax.swing.event.TableModelEvent.UPDATE && e.getColumn() == 3) {
+                return;
+            }
+            javax.swing.SwingUtilities.invokeLater(() -> updateCartTotal());
+        });
     }
     
     private void loadAvailableProducts() {
