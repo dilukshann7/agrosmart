@@ -107,6 +107,30 @@ public class Connection {
                     FOREIGN KEY (cultivation_id) REFERENCES cultivations(cultivation_id)
                 )
             """);
+            
+            stmt.executeUpdate("""
+                CREATE TABLE IF NOT EXISTS orders (
+                    order_id INT AUTO_INCREMENT PRIMARY KEY,
+                    buyer_user_id INT NOT NULL, 
+                    order_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    total_amount DECIMAL(15, 2) NOT NULL,
+                    payment_status ENUM('PENDING', 'PAID', 'CANCELLED') DEFAULT 'PAID',
+                    FOREIGN KEY (buyer_user_id) REFERENCES users(user_id)
+                )
+            """);
+            
+            stmt.executeUpdate("""
+                CREATE TABLE IF NOT EXISTS order_items (
+                    order_item_id INT AUTO_INCREMENT PRIMARY KEY,
+                    order_id INT NOT NULL,
+                    harvest_id INT NOT NULL,
+                    sold_quantity_kg DECIMAL(10, 2) NOT NULL,
+                    unit_price_at_sale DECIMAL(10, 2) NOT NULL,
+                    subtotal DECIMAL(15, 2) NOT NULL,
+                    FOREIGN KEY (order_id) REFERENCES orders(order_id),
+                    FOREIGN KEY (harvest_id) REFERENCES harvests(harvest_id)
+                );
+            """);
 
             System.out.println("Database 'agrosmart' initialized successfully.");
 
