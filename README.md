@@ -2,6 +2,9 @@
 
 **AgroSmart** is a Java-based desktop application designed to streamline agricultural operations. This project was developed as part of the coursework for the **Enterprise Application Development** module at **NIBM** for the **BSc in Software Engineering** degree.
 
+> [!NOTE]
+> **University coursework.** It connects to a local MySQL server as `root` with no password, so use it only on your own computer with made-up data.
+
 ---
 
 ## Design Pattern
